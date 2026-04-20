@@ -1,0 +1,2025 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blueprint de Evolução UX - App Contabileasy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style data-gl-uid="user-style-0">:root { --white: #FFFFFF; --bg: #F7F8FA; --surface: #F0F1F4; --surface-2: #E7E9EE; --border: #E2E5EB; --border-2: #D0D5DF; --text: #0D1520; --text-muted: #4A5568; --text-dim: #8A95A4; --teal: #4EBBB6; --teal-dark: #3AA09B; --teal-bg: rgba(78,187,182,0.08); --teal-border: rgba(78,187,182,0.22); --critical: #D93025; --critical-bg: rgba(217,48,37,0.06); --critical-border: rgba(217,48,37,0.2); --high: #C05621; --high-bg: rgba(192,86,33,0.07); --high-border: rgba(192,86,33,0.2); --medium: #B7791F; --medium-bg: rgba(183,121,31,0.07); --medium-border: rgba(183,121,31,0.2); --good: #276749; --good-bg: rgba(39,103,73,0.07); --good-border: rgba(39,103,73,0.2); --font-head: 'Termina', 'Space Grotesk', system-ui, sans-serif; --font-body: 'Outfit', system-ui, sans-serif; --font-mono: 'JetBrains Mono', 'Fira Code', monospace; --radius: 16px; --radius-lg: 24px; --radius-sm: 10px; --shadow: 0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04); --shadow-md: 0 4px 24px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04); }
+*, ::before, ::after { box-sizing: border-box; margin: 0px; padding: 0px; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-body); background: var(--white); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+.nav { position: fixed; top: 0px; left: 0px; right: 0px; z-index: 100; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 60px; display: flex; align-items: center; padding: 0px 48px; justify-content: space-between; gap: 24px; }
+.nav-logo img { height: 26px; }
+.nav-links { display: flex; gap: 2px; list-style: none; }
+.nav-links a { color: var(--text-muted); text-decoration: none; font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 6px; transition: 0.18s; font-family: var(--font-body); }
+.nav-links a:hover, .nav-links a.active { color: var(--teal-dark); background: var(--teal-bg); }
+.nav-meta { font-size: 12px; color: var(--text-dim); font-family: var(--font-body); display: flex; align-items: center; gap: 6px; }
+.cover { padding: 100px 80px 72px; max-width: 1120px; margin: 0px auto; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.cover-logo { margin-bottom: 64px; }
+.cover-logo img { height: 32px; }
+.cover-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--teal-dark); letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-body); margin-bottom: 20px; }
+.cover-eyebrow iconify-icon { font-size: 16px; }
+.cover-title { font-family: var(--font-head); font-size: clamp(48px, 8vw, 88px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 32px; }
+.cover-title .line-light { font-weight: 300; color: var(--text); display: block; }
+.cover-title .line-bold { font-weight: 800; color: var(--text); display: block; }
+.cover-desc { font-size: 17px; color: var(--text-muted); max-width: 480px; line-height: 1.65; margin-bottom: 48px; font-weight: 400; }
+.cover-meta { display: flex; gap: 0px; flex-wrap: wrap; margin-bottom: 72px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0px; }
+.cover-meta-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-muted); font-weight: 400; padding-right: 32px; margin-right: 32px; border-right: 1px solid var(--border); font-family: var(--font-body); }
+.cover-meta-item:last-child { border-right: none; margin-right: 0px; padding-right: 0px; }
+.cover-meta-item iconify-icon { font-size: 20px; color: var(--teal); flex-shrink: 0; }
+.cover-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat-card { background: var(--surface); border-radius: var(--radius); padding: 24px 20px; position: relative; overflow: hidden; border: 1px solid var(--border); }
+.stat-card::before { content: ""; position: absolute; top: 0px; left: 0px; right: 0px; height: 3px; border-radius: var(--radius) var(--radius) 0 0; }
+.stat-card.crit::before { background: var(--critical); }
+.stat-card.warn::before { background: var(--medium); }
+.stat-card.info::before { background: var(--teal); }
+.stat-card.good::before { background: var(--good); }
+.stat-icon { font-size: 24px; margin-bottom: 12px; display: block; }
+.stat-card.crit .stat-icon { color: var(--critical); }
+.stat-card.warn .stat-icon { color: var(--medium); }
+.stat-card.info .stat-icon { color: var(--teal); }
+.stat-card.good .stat-icon { color: var(--good); }
+.stat-number { font-family: var(--font-head); font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin-bottom: 6px; }
+.stat-card.crit .stat-number { color: var(--critical); }
+.stat-card.warn .stat-number { color: var(--medium); }
+.stat-card.info .stat-number { color: var(--teal-dark); }
+.stat-card.good .stat-number { color: var(--good); }
+.stat-label { font-size: 12px; font-weight: 500; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-body); }
+.section { max-width: 1120px; margin: 0px auto; padding: 72px 80px; }
+.section-label { display: flex; align-items: center; gap: 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text); font-family: var(--font-body); margin-bottom: 16px; width: 1127px; }
+.section-label::before { content: ""; width: 32px; height: 2px; background: var(--teal); border-radius: 2px; flex-shrink: 0; }
+.section-title { font-family: var(--font-head); font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 14px; color: var(--text); }
+.section-desc { font-size: 15px; color: var(--text-muted); max-width: 600px; line-height: 1.7; margin-bottom: 40px; font-weight: 400; }
+.page-break { break-before: page; }
+hr.divider { border-right: none; border-bottom: none; border-left: none; border-image: initial; border-top: 1px solid var(--border); margin: 0px; }
+.score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 40px; }
+.score-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.score-card-label { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; font-family: var(--font-body); }
+.score-val { font-family: var(--font-head); font-size: 30px; font-weight: 800; line-height: 1; margin-bottom: 10px; letter-spacing: -0.03em; }
+.score-bar { height: 5px; background: var(--surface-2); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+.score-bar-fill { height: 100%; border-radius: 3px; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.score-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 17px; font-weight: 600; font-family: var(--font-body); }
+.finding { border-radius: var(--radius); padding: 26px 28px; margin-bottom: 20px; border: 1px solid; position: relative; overflow: hidden; break-inside: avoid; }
+.finding::before { content: ""; position: absolute; left: 0px; top: 0px; bottom: 0px; width: 4px; border-radius: var(--radius) 0 0 var(--radius); }
+.finding-critical { background: var(--critical-bg); border-color: var(--critical-border); }
+.finding-critical::before { background: var(--critical); }
+.finding-high { background: var(--high-bg); border-color: var(--high-border); }
+.finding-high::before { background: var(--high); }
+.finding-medium { background: var(--medium-bg); border-color: var(--medium-border); }
+.finding-medium::before { background: var(--medium); }
+.finding-good { background: var(--good-bg); border-color: var(--good-border); }
+.finding-good::before { background: var(--good); }
+.finding-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+.finding-icon { font-size: 26px; flex-shrink: 0; margin-top: 1px; border-color: rgb(37, 211, 130); }
+.finding-critical .finding-icon { color: var(--critical); }
+.finding-high .finding-icon { color: var(--high); }
+.finding-medium .finding-icon { color: var(--medium); }
+.finding-good .finding-icon { color: var(--good); }
+.finding-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 100px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; font-family: var(--font-body); white-space: nowrap; }
+.badge-crit { background: var(--critical-bg); color: var(--critical); border: 1px solid var(--critical-border); }
+.badge-high { background: var(--high-bg); color: var(--high); border: 1px solid var(--high-border); }
+.badge-medium { background: var(--medium-bg); color: var(--medium); border: 1px solid var(--medium-border); }
+.badge-good { background: var(--good-bg); color: var(--good); border: 1px solid var(--good-border); }
+.badge-teal { background: var(--teal-bg); color: var(--teal-dark); border: 1px solid var(--teal-border); }
+.badge-gray { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+.finding-title { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.finding-source { font-size: 11px; color: var(--text-dim); font-weight: 500; margin-top: 2px; font-family: var(--font-body); }
+.finding-body { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-top: 8px; font-weight: 400; }
+.finding-body p + p { margin-top: 8px; }
+.finding-body strong { color: var(--text); font-weight: 600; }
+.fix-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; margin-top: 16px; }
+.fix-label { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-dark); margin-bottom: 10px; font-family: var(--font-body); }
+.fix-label iconify-icon { font-size: 14px; }
+pre, code { font-family: var(--font-mono); font-size: 12.5px; }
+pre { background: rgb(243, 245, 248); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px; overflow-x: auto; color: rgb(45, 55, 72); line-height: 1.65; margin: 10px 0px; }
+code { background: var(--surface); color: rgb(197, 48, 48); padding: 2px 6px; border-radius: 5px; font-size: 12px; border: 1px solid var(--border); }
+pre code { background: none; color: inherit; padding: 0px; border: none; font-size: inherit; }
+.ck { color: rgb(39, 103, 73); font-weight: 600; }
+.cv { color: rgb(197, 48, 48); }
+.cc { color: rgb(138, 149, 164); font-style: italic; }
+.cb { color: rgb(183, 121, 31); font-weight: 600; }
+.screenshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 24px 0px; }
+.screenshot-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); break-inside: avoid; transition: box-shadow 0.25s, transform 0.25s; }
+.screenshot-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.screenshot-img { width: 100%; display: block; background: var(--surface); }
+.screenshot-img.landscape { aspect-ratio: 16 / 9; object-fit: cover; object-position: center top; }
+.screenshot-img.wide { aspect-ratio: 16 / 7; object-fit: cover; object-position: center top; }
+.screenshot-img.portrait { aspect-ratio: 9 / 16; object-fit: contain; max-height: 420px; }
+.screenshot-cap { padding: 14px 16px; border-top: 1px solid var(--border); }
+.screenshot-cap .cap-title { font-family: var(--font-body); font-size: 13px; font-weight: 600; margin-bottom: 3px; color: var(--text); }
+.screenshot-cap .cap-text { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+.grey-card { background: var(--surface); border-radius: var(--radius); padding: 24px; border: 1px solid var(--border); break-inside: avoid; }
+.grey-card h4 { font-family: var(--font-head); font-size: 17px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.grey-card h4 iconify-icon { font-size: 18px; }
+.grey-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.grey-card ul li { font-size: 13px; color: var(--text-muted); padding-left: 18px; position: relative; line-height: 1.45; }
+.grey-card ul li::before { content: "—"; position: absolute; left: 0px; color: var(--text-dim); font-size: 11px; }
+.br-demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0px; }
+.br-demo { background: var(--surface); border: 2px solid var(--border-2); padding: 24px; text-align: center; }
+.br-demo.r0 { border-radius: 0px; }
+.br-demo.r16 { border-radius: 16px; }
+.br-demo.r24 { border-radius: 24px; }
+.br-val { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--critical); letter-spacing: -0.02em; margin-bottom: 4px; }
+.br-where { font-size: 12px; color: var(--text-dim); font-family: var(--font-body); }
+.ptable { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 32px; font-family: var(--font-body); break-inside: avoid; }
+.ptable th { text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-dim); padding: 10px 14px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+.ptable td { padding: 13px 14px; border-bottom: 1px solid var(--border); color: var(--text-muted); vertical-align: middle; line-height: 1.4; }
+.ptable td.id-cell { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+.ptable td.issue { font-weight: 500; color: var(--text); font-size: 13px; }
+.ptable tr:hover td { background: var(--bg); }
+.roadmap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
+.roadmap-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; break-inside: avoid; position: relative; overflow: hidden; }
+.roadmap-card::after { content: ""; position: absolute; bottom: 0px; left: 0px; right: 0px; height: 3px; }
+.roadmap-card.s1::after { background: var(--critical); }
+.roadmap-card.s2::after { background: var(--high); }
+.roadmap-card.s3::after { background: var(--medium); }
+.roadmap-card.s4::after { background: var(--teal); }
+.roadmap-sprint { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 6px; font-family: var(--font-body); }
+.roadmap-card.s1 .roadmap-sprint { color: var(--critical); }
+.roadmap-card.s2 .roadmap-sprint { color: var(--high); }
+.roadmap-card.s3 .roadmap-sprint { color: var(--medium); }
+.roadmap-card.s4 .roadmap-sprint { color: var(--teal-dark); }
+.roadmap-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+.roadmap-items { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.roadmap-items li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+.roadmap-items li iconify-icon { font-size: 14px; flex-shrink: 0; margin-top: 2px; color: var(--text-dim); }
+.roadmap-squads { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.squad-pill { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 100px; background: var(--teal-bg); color: var(--teal-dark); border: 1px solid var(--teal-border); font-family: var(--font-body); }
+.highlight { background: var(--teal-bg); border: 1px solid var(--teal-border); border-radius: var(--radius); padding: 20px 24px; margin: 20px 0px; font-size: 14px; line-height: 1.7; color: var(--text-muted); display: flex; gap: 14px; align-items: flex-start; font-family: var(--font-body); }
+.highlight iconify-icon { font-size: 22px; color: var(--teal); flex-shrink: 0; margin-top: 1px; }
+.highlight strong { color: var(--teal-dark); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 13px; font-size: 12.5px; color: var(--text-muted); font-family: var(--font-body); }
+.chip iconify-icon { font-size: 15px; color: var(--teal); }
+.chip strong { color: var(--text); font-weight: 600; }
+footer { background: var(--surface); border-top: 1px solid var(--border); padding: 40px 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-left { display: flex; flex-direction: column; gap: 6px; align-content: flex-start; align-items: flex-start; }
+.footer-left img { height: 22px; margin-bottom: 4px; text-align: left; display: block; justify-content: flex-start; flex-direction: column; align-items: flex-start; }
+.footer-left p { font-size: 12px; color: var(--text-muted); font-family: var(--font-body); }
+.footer-right { text-align: right; }
+.footer-right .dc-name { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.footer-right p { font-size: 12px; color: var(--text-dim); font-family: var(--font-body); }
+h3 { font-family: var(--font-head); font-size: 22px; font-weight: 700; margin-bottom: 16px; color: var(--text); letter-spacing: -0.02em; }
+h4 { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; letter-spacing: -0.01em; }
+p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+p + p { margin-top: 8px; }
+strong { color: var(--text); font-weight: 600; }
+ul { padding-left: 18px; color: var(--text-muted); font-size: 14px; line-height: 1.8; font-family: var(--font-body); }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.mb-24 { margin-bottom: 24px; }
+.mb-32 { margin-bottom: 32px; }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s, transform 0.55s; }
+.reveal.visible { opacity: 1; transform: translateY(0px); }
+.rd1 { transition-delay: 0.08s; }
+.rd2 { transition-delay: 0.16s; }
+.rd3 { transition-delay: 0.24s; }
+.rd4 { transition-delay: 0.32s; }
+@media print {
+  .nav { display: none !important; }
+  .cover { padding: 48px 56px; min-height: auto; }
+  .section { padding: 48px 56px; }
+  footer { padding: 32px 56px; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .screenshot-card:hover { transform: none; box-shadow: var(--shadow); }
+  .page-break { break-before: page; }
+  .finding { break-inside: avoid; }
+  .roadmap-card { break-inside: avoid; }
+  .screenshot-card { break-inside: avoid; }
+  pre { break-inside: avoid; }
+  @page { size: a4; margin: 0px; }
+  body { -webkit-print-color-adjust: exact; }
+}
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .cover, .section, footer { padding-left: 32px; padding-right: 32px; }
+  .cover-stats { grid-template-columns: repeat(2, 1fr); }
+  .score-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-col, .roadmap-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  html, body { overflow-x: hidden; }
+  .nav { padding: 0 16px; height: 52px; }
+  .nav-meta { font-size: 11px; }
+  .cover { padding: 64px 20px 40px; }
+  .section { padding: 40px 20px; }
+  footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .footer-right { text-align: left; }
+
+  .cover-title { font-size: clamp(32px, 10vw, 52px); }
+  .cover-desc { font-size: 15px; }
+  .cover-meta { flex-direction: column; gap: 12px; padding: 16px 0; }
+  .cover-meta-item { padding-right: 0; margin-right: 0; border-right: none; font-size: 13px; }
+  .cover-stats { gap: 10px; }
+  .stat-card { padding: 18px 14px; }
+  .stat-number { font-size: 34px; }
+
+  .section-title { font-size: clamp(22px, 6.5vw, 32px); }
+  .section-desc { font-size: 14px; }
+  .section-label { gap: 10px; font-size: 10.5px; width: auto !important; }
+  h3 { font-size: 18px; line-height: 1.25; }
+
+  /* Badges quebram linha naturalmente no mobile */
+  .badge {
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.35;
+    padding: 4px 9px;
+    max-width: 100%;
+  }
+  .finding-meta { gap: 6px; }
+
+  /* Findings, fix-boxes e screenshot-cards sempre dentro da largura */
+  .finding { padding: 20px 16px; }
+  .finding-header { gap: 10px; }
+  .finding-title { font-size: 14px; }
+  .finding-body { font-size: 13.5px; }
+  .fix-box { padding: 14px 14px; overflow: hidden; max-width: 100%; }
+  .screenshot-card { max-width: 100% !important; }
+  .screenshot-card img { max-height: 440px !important; }
+  .screenshot-cap .cap-title { font-size: 13px; }
+  .screenshot-cap .cap-text { font-size: 12px; }
+  .screenshot-grid { grid-template-columns: 1fr; gap: 14px; }
+
+  /* Tabelas: scroll horizontal contido no wrapper */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px 8px; }
+  .ptable { min-width: 560px; font-size: 12px; }
+  .ptable th, .ptable td { padding: 10px 10px; }
+  .fix-box .ptable { min-width: 480px; font-size: 11px; }
+  .fix-box .ptable th, .fix-box .ptable td { padding: 8px 8px; }
+
+  /* Highlights, chips, grey-cards compactos */
+  .highlight { padding: 14px 16px; flex-direction: column; gap: 10px; font-size: 13px; }
+  .chips { gap: 6px; }
+  .chip { font-size: 12px; padding: 6px 10px; }
+  .grey-card { padding: 18px 16px; }
+  .grey-card h4 { font-size: 15px; }
+  .roadmap-card { padding: 20px 16px; }
+  .roadmap-title { font-size: 15px; }
+  .roadmap-items li { font-size: 12.5px; }
+
+  /* Code e pre quebram linha */
+  pre, code { word-break: break-word; white-space: pre-wrap; font-size: 11.5px; }
+  pre { padding: 14px; }
+
+  /* Score grid em coluna única em telas muito estreitas */
+  .score-grid { grid-template-columns: 1fr; }
+  .br-demo-grid { grid-template-columns: 1fr; }
+}
+
+
+</style>
+<style id="gl-editor-styles">
+.cap-title {
+  font-size: 20px; color: rgb(215, 153, 23);
+}
+.cap-text {
+  font-size: 13px; line-height: 18px;
+}
+.gl-1 {
+  align-content: center; justify-content: flex-start;
+}
+.gl-2 {
+  font-size: 18px;
+}
+.gl-3 {
+  font-size: 20px;
+}
+.gl-container {
+  width: 1120px;
+}
+.divider {
+  text-align: center; display: flex; justify-content: center;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjcxLjk0IiBoZWlnaHQ9IjU1LjY4MiIgdmlld0JveD0iMCAwIDI3MS45NCA1NS42ODIiPg0KICA8ZGVmcz4NCiAgICA8Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aCI+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb18xMSIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDExIiB3aWR0aD0iMzcuODg1IiBoZWlnaHQ9IjEwLjQ1OSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgIDwvY2xpcFBhdGg+DQogICAgPGNsaXBQYXRoIGlkPSJjbGlwLXBhdGgtMiI+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb18xOCIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDE4IiB3aWR0aD0iMTAuNjI1IiBoZWlnaHQ9IjEwLjYyNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgIDwvY2xpcFBhdGg+DQogIDwvZGVmcz4NCiAgPGcgaWQ9IkdydXBvXzQ0IiBkYXRhLW5hbWU9IkdydXBvIDQ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzczIDIwNzgpIj4NCiAgICA8ZyBpZD0iR3J1cG9fMTciIGRhdGEtbmFtZT0iR3J1cG8gMTciIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NzE4LjA4MyAtMjA3MC4yNSkiPg0KICAgICAgPGcgaWQ9IkdydXBvXzE1IiBkYXRhLW5hbWU9IkdydXBvIDE1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIj4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjIxIiBkYXRhLW5hbWU9IkNhbWluaG8gMjIxIiBkPSJNMjA4LjI1NSwzNC44ODdhMTAuNzUxLDEwLjc1MSwwLDAsMSw0LjExMi00LjExMiwxMS42NjgsMTEuNjY4LDAsMCwxLDUuODQ1LTEuNDczLDExLjUsMTEuNSwwLDAsMSw2LjYzOCwxLjk0MywxMC4xNjIsMTAuMTYyLDAsMCwxLDMuOTgzLDUuMzc1aC01LjIxM2E1LjQsNS40LDAsMCwwLTIuMTg2LTIuNDI5LDYuNDE3LDYuNDE3LDAsMCwwLTMuMjU0LS44MSw2LjY5Miw2LjY5MiwwLDAsMC0zLjUxMy45MjMsNi4yOTIsNi4yOTIsMCwwLDAtMi40LDIuNjA3LDkuNDgxLDkuNDgxLDAsMCwwLDAsNy44ODUsNi4yNjksNi4yNjksMCwwLDAsMi40LDIuNjIzLDYuNjk0LDYuNjk0LDAsMCwwLDMuNTEzLjkyMyw2LjMxNCw2LjMxNCwwLDAsMCwzLjI1NC0uODI2LDUuNSw1LjUsMCwwLDAsMi4xODYtMi40NDVoNS4yMTNhMTAuMSwxMC4xLDAsMCwxLTMuOTY3LDUuMzkxLDExLjU0NiwxMS41NDYsMCwwLDEtNi42NTQsMS45MjcsMTEuNjYzLDExLjY2MywwLDAsMS01Ljg0NS0xLjQ3MywxMC43NzksMTAuNzc5LDAsMCwxLTQuMTEyLTQuMSwxMi41NywxMi41NywwLDAsMSwwLTExLjkzMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIwNi43NDkgLTI5LjI2OCkiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjIyIiBkYXRhLW5hbWU9IkNhbWluaG8gMjIyIiBkPSJNMzAxLjUwNiw1MC44NDFhMTEuMTE5LDExLjExOSwwLDAsMS00LjIwOS00LjEyOSwxMi4yLDEyLjIsMCwwLDEsMC0xMS45MTYsMTEuMTIzLDExLjEyMywwLDAsMSw0LjIwOS00LjEyOSwxMi4xNzksMTIuMTc5LDAsMCwxLDExLjY3MywwLDExLjA0LDExLjA0LDAsMCwxLDQuMTc3LDQuMTI5LDEyLjMwOSwxMi4zMDksMCwwLDEsMCwxMS45MTYsMTEsMTEsMCwwLDEtNC4xOTMsNC4xMjksMTIuMTQ5LDEyLjE0OSwwLDAsMS0xMS42NTcsMG05LjQyMy0zLjQ4MWE2LjMyNCw2LjMyNCwwLDAsMCwyLjQyOS0yLjYzOSw4LjY2LDguNjYsMCwwLDAsLjg3NC0zLjk4Myw4LjU2LDguNTYsMCwwLDAtLjg3NC0zLjk2Nyw2LjI0LDYuMjQsMCwwLDAtMi40MjktMi42MDcsNyw3LDAsMCwwLTMuNTk0LS45MDcsNy4wOSw3LjA5LDAsMCwwLTMuNjEuOTA3LDYuMjA2LDYuMjA2LDAsMCwwLTIuNDQ1LDIuNjA3LDguNTYxLDguNTYxLDAsMCwwLS44NzQsMy45NjcsOC42Niw4LjY2LDAsMCwwLC44NzQsMy45ODMsNi4yODksNi4yODksMCwwLDAsMi40NDUsMi42MzksNi45OTEsNi45OTEsMCwwLDAsMy42MS45MjMsNi45MDYsNi45MDYsMCwwLDAsMy41OTQtLjkyMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI3Mi4xMDMgLTI5LjE3OCkiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjIzIiBkYXRhLW5hbWU9IkNhbWluaG8gMjIzIiBkPSJNNDEzLjk1Nyw1Mi45MWgtNC41MzNMMzk5LjE1OSwzNy40VjUyLjkxaC00LjUzM1YzMC4yNzZoNC41MzNsMTAuMjY1LDE1LjU0MlYzMC4yNzZoNC41MzNaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzQ0LjcyMSAtMjkuOTg0KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMjQiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMjQiIGQ9Ik00ODUuNjkzLDMwLjR2My42NTloLTQuMzUyVjUzaC00LjUzM1YzNC4wNTdoLTQuMDMxVjMwLjRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNDAyLjExMyAtMzAuMDc0KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMjUiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMjUiIGQ9Ik01MzIuMzgxLDQ1Ljk2NWgtNy4xMzlsLTIuNCw2Ljk0NWgtNC43Nmw4LjEyOC0yMi42MzRoNS4yNzhsOC4xMjgsMjIuNjM0aC00Ljc5MlptLS44ODgtMy42LTIuNjU2LTYuNDcyLTIuNjU2LDYuNDcyWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQzNS4zODcgLTI5Ljk4NCkiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjI2IiBkYXRhLW5hbWU9IkNhbWluaG8gMjI2IiBkPSJNNjIzLjMxNCw0My4zMTdhNS44NjUsNS44NjUsMCwwLDEsMS4xNDEsMy41NjIsNi4wOCw2LjA4LDAsMCwxLS44MjUsMy4xODksNS42MjYsNS42MjYsMCwwLDEtMi4zODYsMi4xNTMsOC4yLDguMiwwLDAsMS0zLjY5Mi43NzdoLTkuMDM0VjMwLjRoOC42NDRhOC40LDguNCwwLDAsMSwzLjY3Ny43NDUsNS4zNTIsNS4zNTIsMCwwLDEsMi4zNDEsMi4wNzIsNS43NSw1Ljc1LDAsMCwxLC44LDMuMDExLDUuNDI4LDUuNDI4LDAsMCwxLS45NzUsMy4zLDUuMjE3LDUuMjE3LDAsMCwxLTIuNiwxLjg3OCw0LjY2OCw0LjY2OCwwLDAsMSwyLjkxMSwxLjkxMW0tMTAuNTk1LTMuNTk0aDMuODQyYTMuMzQxLDMuMzQxLDAsMCwwLDIuMzExLS43MjksMi42NjMsMi42NjMsMCwwLDAsLjgxLTIuMDg4LDIuNzE2LDIuNzE2LDAsMCwwLS44MS0yLjEsMy4zLDMuMywwLDAsMC0yLjMxMS0uNzQ1aC0zLjg0MlptNi44NDMsOC44MDhhMi43MTksMi43MTksMCwwLDAsLjkyMy0yLjIsMi44MzUsMi44MzUsMCwwLDAtLjk3MS0yLjI4MywzLjkxNiwzLjkxNiwwLDAsMC0yLjYyMy0uODI2aC00LjQ2OHY2LjA4OGg0LjU2NmEzLjg4LDMuODgsMCwwLDAsMi41NzQtLjc3NyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUwMS43OTcgLTMwLjA3MykiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fNSIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDUiIHdpZHRoPSI0LjUzMyIgaGVpZ2h0PSIyMi42MDEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNC4wMjEgMC4zMjQpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIyNyIgZGF0YS1uYW1lPSJDYW1pbmhvIDIyNyIgZD0iTTcxMC44MzEsNDkuNDA1aDcuNDQ4VjUzSDcwNi4zVjMwLjRoNC41MzNaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTczLjYwNSAtMzAuMDc0KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPC9nPg0KICAgICAgPGcgaWQ9IkdydXBvXzE2IiBkYXRhLW5hbWU9IkdydXBvIDE2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDYuNTk5IDAuMDY1KSI+DQogICAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIyOCIgZGF0YS1uYW1lPSJDYW1pbmhvIDIyOCIgZD0iTTc2NS4xOTMsMzIuNzI5bC0xLjM2LDcuNzM5aDguMTkybC0uMzg5LDIuMjY3aC04LjE5MmwtMS40MjUsNy45MzNoOS4yTDc3MC44LDUzSDc1OC42NTNsNC4wMTUtMjIuNmgxMi4xMWwtLjQyMSwyLjMzMVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC03NTguNjUzIC0zMC4xMzgpIiBmaWxsPSIjNGViYmI2Ii8+DQogICAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIyOSIgZGF0YS1uYW1lPSJDYW1pbmhvIDIyOSIgZD0iTTgyOC44MjQsNDguNDI4aC05Ljg3NmwtMi42ODgsNS4wMTloLTMuMTA4bDEyLjExLTIyLjQzOWgzLjRsNC4xNzcsMjIuNDM5aC0zLjEwOVptLS40MjEtMi4zTDgyNi4zMzEsMzQuNmwtNi4xNTIsMTEuNTI4WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc5OC42NzYgLTMwLjU4NykiIGZpbGw9IiM0ZWJiYjYiLz4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjMwIiBkYXRhLW5hbWU9IkNhbWluaG8gMjMwIiBkPSJNODk2Ljg2MSw1MWE0LjgyNCw0LjgyNCwwLDAsMS0xLjk1OS00LjAzMSw1LjU1OCw1LjU1OCwwLDAsMSwuMDMyLS43MTJoMi45MTRhMy40OTIsMy40OTIsMCwwLDAsLjk3MSwyLjcyLDQuMjk0LDQuMjk0LDAsMCwwLDMuMjcsMS4xMzMsNS41NjcsNS41NjcsMCwwLDAsMy41LTEsMy4zNjEsMy4zNjEsMCwwLDAsMS4zLTIuODE3LDIuODIyLDIuODIyLDAsMCwwLS42MzEtMS44NjIsNS4yNyw1LjI3LDAsMCwwLTEuNTU1LTEuMjYzLDIyLjQyMiwyMi40MjIsMCwwLDAtMi41MDktMS4xMTcsMjUuMiwyNS4yLDAsMCwxLTMuMTI1LTEuNDU3LDYuMTIyLDYuMTIyLDAsMCwxLTEuOTkxLTEuODQ2LDQuNzMxLDQuNzMxLDAsMCwxLS43NDUtMi45NDcsNS43MzcsNS43MzcsMCwwLDEsMS0zLjMzNSw2LjUxNiw2LjUxNiwwLDAsMSwyLjc2OC0yLjI1LDkuNzQxLDkuNzQxLDAsMCwxLDQuMDMxLS43OTMsOC45NjYsOC45NjYsMCwwLDEsMy44Ljc0NSw1LjM5Myw1LjM5MywwLDAsMSwyLjQxMiwyLjA3Miw1LjAyMiw1LjAyMiwwLDAsMSwuNzEyLDIuOTc5aC0zLjA3NmEyLjgwNiwyLjgwNiwwLDAsMC0uMzcyLTEuNjE5LDMuMjI5LDMuMjI5LDAsMCwwLTEuMzYtMS4yNjMsNC44NTcsNC44NTcsMCwwLDAtMi4yODMtLjQ4Niw1LjM4OCw1LjM4OCwwLDAsMC0zLjM4NC45ODgsMy4yMjksMy4yMjksMCwwLDAtMS4yNzksMi43LDIuNjM5LDIuNjM5LDAsMCwwLC42LDEuNzMyLDUuMTQyLDUuMTQyLDAsMCwwLDEuNTA2LDEuMjNxLjkwNi41LDIuNDkzLDEuMTgyYTI5LjgzMywyOS44MzMsMCwwLDEsMy4xMjUsMS41MDYsNi41MTUsNi41MTUsMCwwLDEsMi4wNTYsMS44NjIsNC44NDksNC44NDksMCwwLDEsLjg0MiwyLjkxNCw1Ljk0OSw1Ljk0OSwwLDAsMS0uOTcxLDMuMzUxLDYuNjMxLDYuNjMxLDAsMCwxLTIuNzg1LDIuMzMxLDkuNzQsOS43NCwwLDAsMS00LjIwOS44NTgsOC4xMzcsOC4xMzcsMCwwLDEtNS4xLTEuNTA2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtODU4LjcxMSAtMjkuNDIyKSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzEiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzEiIGQ9Ik05NzQuODA4LDMwLjUybC05Ljg0NCwxNC4wNTMtMS41MjIsOC41MTZIOTYwLjVsMS41MjItOC41MTZMOTU3LjEsMzAuNTJoMy4zbDMuNTI5LDExLjM2Niw3LjU0NS0xMS4zNjZaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTA0LjM4NSAtMzAuMjI4KSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgICAgPC9nPg0KICAgIDwvZz4NCiAgICA8ZyBpZD0iR3J1cG9fMTgiIGRhdGEtbmFtZT0iR3J1cG8gMTgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NzE3LjUgLTIwMzkuNzI4KSI+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzIiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzIiIGQ9Ik0yMDkuNTY2LDE0Ni40MzNhNC41Myw0LjUzLDAsMCwxLDEuNy0xLjcyNyw0LjY5Miw0LjY5MiwwLDAsMSwyLjM5MS0uNjIzLDQuODU0LDQuODU0LDAsMCwxLDIuNy43NDUsNC4yNzIsNC4yNzIsMCwwLDEsMS42OCwyLjExM2gtMS40NzdhMi45NjYsMi45NjYsMCwwLDAtMS4xMzEtMS4zMTQsMy4yNzMsMy4yNzMsMCwwLDAtMS43NjgtLjQ2MSwzLjQ0MywzLjQ0MywwLDAsMC0xLjc3NS40NjEsMy4yMjIsMy4yMjIsMCwwLDAtMS4yMzMsMS4zMDcsNC42LDQuNiwwLDAsMCwwLDMuOTU1LDMuMjE5LDMuMjE5LDAsMCwwLDEuMjMzLDEuMzA3LDMuNDQzLDMuNDQzLDAsMCwwLDEuNzc1LjQ2MSwzLjMxMSwzLjMxMSwwLDAsMCwxLjc2OC0uNDU0LDIuOTI1LDIuOTI1LDAsMCwwLDEuMTMxLTEuMzA3aDEuNDc3YTQuMjQsNC4yNCwwLDAsMS0xLjY4LDIuMDkzLDQuODg1LDQuODg1LDAsMCwxLTIuNy43MzgsNC43MjksNC43MjksMCwwLDEtMi4zOTEtLjYxNyw0LjQ4OSw0LjQ4OSwwLDAsMS0xLjctMS43MTQsNS4yNTYsNS4yNTYsMCwwLDEsMC00Ljk2NSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIwOC45NDMgLTE0NC4wODMpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzMiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzMiIGQ9Ik0yNTMuMDU2LDE1My4xNjNhNC41MSw0LjUxLDAsMCwxLTEuNzE0LTEuNzIsNS4yMjEsNS4yMjEsMCwwLDEsMC00Ljk3Miw0LjUxNiw0LjUxNiwwLDAsMSwxLjcxNC0xLjcyLDUsNSwwLDAsMSw0LjgwOSwwLDQuNDgzLDQuNDgzLDAsMCwxLDEuNzA3LDEuNzE0LDUuMyw1LjMsMCwwLDEsMCw0Ljk4NSw0LjQ4MSw0LjQ4MSwwLDAsMS0xLjcwNywxLjcxNCw1LDUsMCwwLDEtNC44MDksMG00LjE3OS0uOTE1YTMuMjQyLDMuMjQyLDAsMCwwLDEuMjQ2LTEuMzE0LDQuNTUzLDQuNTUzLDAsMCwwLDAtMy45NjIsMy4yNywzLjI3LDAsMCwwLTEuMjQtMS4zMDcsMy43LDMuNywwLDAsMC0zLjU3NiwwLDMuMjY2LDMuMjY2LDAsMCwwLTEuMjQsMS4zMDcsNC41NTIsNC41NTIsMCwwLDAsMCwzLjk2MiwzLjI0LDMuMjQsMCwwLDAsMS4yNDYsMS4zMTQsMy42NzUsMy42NzUsMCwwLDAsMy41NjMsMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIzOS42MTcgLTE0NC4xMikiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIzNCIgZGF0YS1uYW1lPSJDYW1pbmhvIDIzNCIgZD0iTTMwMi4zNTIsMTUzLjk0N2gtMS4yMzNsLTQuOTU4LTcuNTE5djcuNTE5aC0xLjIzM3YtOS40NTZoMS4yMzNsNC45NTgsNy41di03LjVoMS4yMzNaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjcyLjA4OCAtMTQ0LjM4MykiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIzNSIgZGF0YS1uYW1lPSJDYW1pbmhvIDIzNSIgZD0iTTMzNy4zNzgsMTQ0LjU0MnYxSDMzNC44djguNDRoLTEuMjMzdi04LjQ0aC0yLjU4N3YtMVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yOTguNTY3IC0xNDQuNDIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzYiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzYiIGQ9Ik0zNjcuMSwxNTIuMDM0SDM2Mi45OGwtLjc1OSwyLjFoLTEuM2wzLjQxNC05LjM4OGgxLjQyMmwzLjQsOS4zODhoLTEuM1ptLS4zNTItMS0xLjcwNy00Ljc2OC0xLjcwNyw0Ljc2OFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zMjAuNTUyIC0xNDQuNTcpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzciIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzciIGQ9Ik00MDUuNjA1LDE0OS41NDFhMi40NjYsMi40NjYsMCwwLDEsLjY3Ny44NCwyLjQ0MywyLjQ0MywwLDAsMS0uMTE1LDIuMzY0LDIuNDgzLDIuNDgzLDAsMCwxLTEuMDY0LjkwNywzLjc5MywzLjc5MywwLDAsMS0xLjY0Ni4zMzJoLTMuNTIydi05LjQ0MmgzLjM4N2EzLjg0LDMuODQsMCwwLDEsMS42MzkuMzE4LDIuMzIzLDIuMzIzLDAsMCwxLDEuMDE2Ljg2MSwyLjI1NCwyLjI1NCwwLDAsMSwuMzM5LDEuMjE5LDIuMTA1LDIuMTA1LDAsMCwxLS40NTQsMS4zODgsMi41NCwyLjU0LDAsMCwxLTEuMi43OTMsMS45OTQsMS45OTQsMCwwLDEsLjk0MS40Mm0tNC40MzYtLjkyMWgyLjA3M2EyLDIsMCwwLDAsMS4zNDEtLjQwNywxLjU3LDEuNTcsMCwwLDAsMC0yLjI0OCwyLjA0NCwyLjA0NCwwLDAsMC0xLjM2OC0uNDA3aC0yLjA0NlptMy42MTcsMy45MTVhMS40OTEsMS40OTEsMCwwLDAsLjUxNS0xLjIwNiwxLjUzMiwxLjUzMiwwLDAsMC0uNTQyLTEuMjM5LDIuMTg1LDIuMTg1LDAsMCwwLTEuNDUtLjQ1NGgtMi4xNHYzLjMzM2gyLjE4MWEyLjE2NCwyLjE2NCwwLDAsMCwxLjQzNi0uNDM0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzQ5LjIwNCAtMTQ0LjQyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fNiIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDYiIHdpZHRoPSIxLjIzMyIgaGVpZ2h0PSI5LjQ0MiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTkuNjczIDAuMTIyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjM4IiBkYXRhLW5hbWU9IkNhbWluaG8gMjM4IiBkPSJNNDQ5Ljc3LDE1Mi45ODJoMy4zMDV2MWgtNC41Mzh2LTkuNDQyaDEuMjMzWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM4NC44OTUgLTE0NC40MjEpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb183IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gNyIgd2lkdGg9IjEuMjMzIiBoZWlnaHQ9IjkuNDQyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MC4xMzEgMC4xMjIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzkiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzkiIGQ9Ik00OTMuNTIzLDE0NS4xMThhNC4wNDcsNC4wNDcsMCwwLDEsMS43MzQsMS42NDYsNS41NTIsNS41NTIsMCwwLDEsMCw1LjAzMywzLjk3MiwzLjk3MiwwLDAsMS0xLjczNCwxLjYyNSw1Ljk0LDUuOTQsMCwwLDEtMi42NzUuNTYzaC0yLjk0di05LjQ0MmgyLjk0YTUuODI2LDUuODI2LDAsMCwxLDIuNjc1LjU3Nm0uMTE1LDYuODgyYTMuNjg3LDMuNjg3LDAsMCwwLC45NjItMi43MTYsMy43NjIsMy43NjIsMCwwLDAtLjk2OC0yLjc1LDMuNzIzLDMuNzIzLDAsMCwwLTIuNzg0LS45ODloLTEuNzA3djcuNDI0aDEuNzA3YTMuNzYzLDMuNzYzLDAsMCwwLDIuNzkxLS45NjgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00MTMuODA4IC0xNDQuNDIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yNDAiIGRhdGEtbmFtZT0iQ2FtaW5obyAyNDAiIGQ9Ik01MzAuMywxNTIuMDM0aC00LjExOGwtLjc1OSwyLjFoLTEuM2wzLjQxNC05LjM4OGgxLjQyMmwzLjQsOS4zODhoLTEuM1ptLS4zNTItMS0xLjcwNy00Ljc2OC0xLjcwNyw0Ljc2OFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00NDAuNCAtMTQ0LjU3KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQxIiBkYXRhLW5hbWU9IkNhbWluaG8gMjQxIiBkPSJNNTY4Ljc0NywxNDUuMTE4YTQuMDQ4LDQuMDQ4LDAsMCwxLDEuNzM0LDEuNjQ2LDUuNTUyLDUuNTUyLDAsMCwxLDAsNS4wMzMsMy45NzMsMy45NzMsMCwwLDEtMS43MzQsMS42MjUsNS45NCw1Ljk0LDAsMCwxLTIuNjc1LjU2M2gtMi45NHYtOS40NDJoMi45NGE1LjgyNiw1LjgyNiwwLDAsMSwyLjY3NS41NzZtLjExNSw2Ljg4MmEzLjY4NywzLjY4NywwLDAsMCwuOTYyLTIuNzE2LDMuNzYyLDMuNzYyLDAsMCwwLS45NjgtMi43NSwzLjcyMywzLjcyMywwLDAsMC0yLjc4NC0uOTg5aC0xLjcwN3Y3LjQyNGgxLjcwN2EzLjc2MywzLjc2MywwLDAsMCwyLjc5MS0uOTY4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNDY5LjA1MSAtMTQ0LjQyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQyIiBkYXRhLW5hbWU9IkNhbWluaG8gMjQyIiBkPSJNNjAyLjgxOSwxNDUuNTA3djMuMTU2aDMuNDQxdjEuMDE2aC0zLjQ0MXYzLjI1MWgzLjg0N3YxLjAxNmgtNS4wOHYtOS40NTVoNS4wOHYxLjAxNloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00OTcuMjkgLTE0NC4zODMpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yNDMiIGRhdGEtbmFtZT0iQ2FtaW5obyAyNDMiIGQ9Ik02NTEuNzc0LDE0NS4xMThhNC4wNDcsNC4wNDcsMCwwLDEsMS43MzQsMS42NDYsNS41NTIsNS41NTIsMCwwLDEsMCw1LjAzMywzLjk3MiwzLjk3MiwwLDAsMS0xLjczNCwxLjYyNSw1Ljk0LDUuOTQsMCwwLDEtMi42NzUuNTYzaC0yLjk0di05LjQ0MmgyLjk0YTUuODI2LDUuODI2LDAsMCwxLDIuNjc1LjU3Nm0uMTE1LDYuODgyYTMuNjg3LDMuNjg3LDAsMCwwLC45NjItMi43MTYsMy43NjIsMy43NjIsMCwwLDAtLjk2OC0yLjc1LDMuNzIzLDMuNzIzLDAsMCwwLTIuNzg0LS45ODloLTEuNzA3djcuNDI0SDY0OS4xYTMuNzYzLDMuNzYzLDAsMCwwLDIuNzkxLS45NjgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC01MzAuMDI0IC0xNDQuNDIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb184IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gOCIgd2lkdGg9IjEuMjMzIiBoZWlnaHQ9IjkuNDQyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjYuMzQ5IDAuMTIyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQ0IiBkYXRhLW5hbWU9IkNhbWluaG8gMjQ0IiBkPSJNNzA1LjQzMywxNDYuOTc5YTIuOTQsMi45NCwwLDAsMC0xLjEzOC0xLjI4LDMuMjY4LDMuMjY4LDAsMCwwLTEuNzM0LS40NTQsMy41MjEsMy41MjEsMCwwLDAtMS43ODIuNDU0LDMuMiwzLjIsMCwwLDAtMS4yNDYsMS4zLDQuNDMzLDQuNDMzLDAsMCwwLDAsMy45MDgsMy4yMTUsMy4yMTUsMCwwLDAsMS4yNDYsMS4yOTQsMy41MjEsMy41MjEsMCwwLDAsMS43ODIuNDU0LDMuMjIyLDMuMjIyLDAsMCwwLDIuMjc2LS44MjYsMy40MTEsMy40MTEsMCwwLDAsMS4wNDMtMi4yMzZoLTMuNzY2di0xaDUuMDh2Ljk0OWE0LjY5Myw0LjY5MywwLDAsMS0uNzMyLDIuMTMzLDQuNTE5LDQuNTE5LDAsMCwxLTEuNjM5LDEuNTMxLDQuNTk0LDQuNTk0LDAsMCwxLTIuMjYyLjU2Miw0Ljc2Miw0Ljc2MiwwLDAsMS0yLjQtLjYxNyw0LjUyMiw0LjUyMiwwLDAsMS0xLjcxNC0xLjcxNCw1LjIwOCw1LjIwOCwwLDAsMSwwLTQuOTY1LDQuNTE2LDQuNTE2LDAsMCwxLDEuNzE0LTEuNzIsNC43NjUsNC43NjUsMCwwLDEsMi40LS42MTYsNC44MTQsNC44MTQsMCwwLDEsMi42NjIuNzQ1LDQuMjY2LDQuMjY2LDAsMCwxLDEuNjg3LDIuMVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC01NjcuOTYyIC0xNDQuMTIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb185IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gOSIgd2lkdGg9IjEuMjMzIiBoZWlnaHQ9IjkuNDQyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDEuNDk1IDAuMTIyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQ1IiBkYXRhLW5hbWU9IkNhbWluaG8gMjQ1IiBkPSJNNzYwLjc3MywxNDQuNTQydjFINzU4LjJ2OC40NGgtMS4yMzN2LTguNDRoLTIuNTg3di0xWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwOS40OTggLTE0NC40MikiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzI0NiIgZGF0YS1uYW1lPSJDYW1pbmhvIDI0NiIgZD0iTTc5MC40OTIsMTUyLjAzNGgtNC4xMThsLS43NTksMi4xaC0xLjNsMy40MTQtOS4zODhoMS40MjJsMy40LDkuMzg4aC0xLjNabS0uMzUyLTEtMS43MDctNC43NjgtMS43MDcsNC43NjhaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjMxLjQ4MiAtMTQ0LjU3KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQ3IiBkYXRhLW5hbWU9IkNhbWluaG8gMjQ3IiBkPSJNODI0LjU2MywxNTIuOTgyaDMuMzA1djFIODIzLjMzdi05LjQ0MmgxLjIzM1oiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NjAuMTM0IC0xNDQuNDIxKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgIDwvZz4NCiAgICA8ZyBpZD0iR3J1cG9fMjEiIGRhdGEtbmFtZT0iR3J1cG8gMjEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NzczIC0yMDc4KSI+DQogICAgICA8ZyBpZD0iR3J1cG9fMTkiIGRhdGEtbmFtZT0iR3J1cG8gMTkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjk5KSI+DQogICAgICAgIDxnIGlkPSJHcnVwb185IiBkYXRhLW5hbWU9IkdydXBvIDkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDApIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoKSI+DQogICAgICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fMTAiIGRhdGEtbmFtZT0iUmV0w6JuZ3VsbyAxMCIgd2lkdGg9IjM3Ljg4NSIgaGVpZ2h0PSIxMC40NTkiIGZpbGw9IiM0ZWJiYjYiLz4NCiAgICAgICAgPC9nPg0KICAgICAgICA8ZyBpZD0iR3J1cG9fMTQiIGRhdGEtbmFtZT0iR3J1cG8gMTQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzLjc3OSAzMC4wNDkpIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoLTIpIj4NCiAgICAgICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb18xNyIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDE3IiB3aWR0aD0iMTAuNjI1IiBoZWlnaHQ9IjEwLjYyNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgICAgICA8L2c+DQogICAgICA8L2c+DQogICAgICA8ZyBpZD0iR3J1cG9fMjAiIGRhdGEtbmFtZT0iR3J1cG8gMjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTUuMTc0KSI+DQogICAgICAgIDxyZWN0IGlkPSJSZXTDom5ndWxvXzEzIiBkYXRhLW5hbWU9IlJldMOibmd1bG8gMTMiIHdpZHRoPSIxMC42MjUiIGhlaWdodD0iMTAuNjI1IiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICAgIDxyZWN0IGlkPSJSZXTDom5ndWxvXzE0IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gMTQiIHdpZHRoPSIxMC42MjUiIGhlaWdodD0iMTAuNjI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNC4wNzgpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICAgIDxyZWN0IGlkPSJSZXTDom5ndWxvXzE1IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gMTUiIHdpZHRoPSIxMC42MjUiIGhlaWdodD0iMTAuNjI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNy42OTEpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICAgIDxyZWN0IGlkPSJSZXTDom5ndWxvXzE2IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gMTYiIHdpZHRoPSIxMC42MjUiIGhlaWdodD0iMTAuNjI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE0Ljg3NSkiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fMjAiIGRhdGEtbmFtZT0iUmV0w6JuZ3VsbyAyMCIgd2lkdGg9IjEwLjYyNSIgaGVpZ2h0PSIxMC42MjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMjkuODgzKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb18yMSIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDIxIiB3aWR0aD0iMTAuNjI1IiBoZWlnaHQ9IjEwLjYyNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQuMDc4IDI5Ljg4MykiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fMjIiIGRhdGEtbmFtZT0iUmV0w6JuZ3VsbyAyMiIgd2lkdGg9IjEwLjYyNSIgaGVpZ2h0PSIxMC42MjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3LjY5MSAyOS44ODMpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICA8L2c+DQo8L3N2Zz4NCg==" alt="Contabileasy">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#resumo" class="active">Resumo</a></li>
+    <li><a href="#metodologia" class="">Metodologia</a></li>
+    <li><a href="#telas" class="">Análise por Tela</a></li>
+    <li><a href="#ajustes" class="">Ajustes</a></li>
+    <li><a href="#roadmap" class="">Roadmap</a></li>
+    <li><a href="#apendice" class="">Apêndice</a></li>
+  </ul>
+  <div class="nav-meta">
+    <iconify-icon icon="solar:document-text-bold-duotone" style="font-size:16px;color:var(--teal)"></iconify-icon>
+    v2.0 · 18 Abr 2026
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="cover" id="topo">
+  <div class="cover-logo">
+    
+  </div>
+
+  <div class="cover-eyebrow">
+    <iconify-icon icon="solar:pen-new-square-bold-duotone"></iconify-icon>
+    Correções, melhorias e direcionamento técnico
+  </div>
+
+  <h1 class="cover-title">
+    <span class="line-light">Blueprint de</span>
+    <span class="line-bold" style="">Evolução UX</span>
+  </h1>
+
+  <p class="cover-desc" style="">
+    Guia prático, tela a tela, com problemas identificados, recomendações de interface e instruções claras para o time de desenvolvimento executar melhorias de experiência no app da Contabileasy.&nbsp;</p><div></div><p></p><p></p>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <iconify-icon icon="solar:calendar-bold-duotone"></iconify-icon>
+      18 de abril de 2026
+    </div>
+    <div class="cover-meta-item">
+      <iconify-icon icon="solar:link-bold-duotone"></iconify-icon>
+      app.contabileasy.com.br
+    </div>
+    <div class="cover-meta-item">
+      <iconify-icon icon="solar:document-text-bold-duotone"></iconify-icon>
+      Versão 2.0
+    </div>
+    <div class="cover-meta-item">
+      <iconify-icon icon="solar:users-group-rounded-bold-duotone"></iconify-icon>
+      Avaliação UI/UX
+    </div>
+  </div>
+
+  <div class="cover-stats">
+    <div class="stat-card crit reveal visible">
+      <iconify-icon icon="solar:danger-triangle-bold-duotone" class="stat-icon"></iconify-icon>
+      <div class="stat-number" data-count="5">5</div>
+      <div class="stat-label" style="">Ajustes Críticos</div>
+    </div>
+    <div class="stat-card warn reveal rd1 visible">
+      <iconify-icon icon="solar:widget-bold-duotone" class="stat-icon"></iconify-icon>
+      <div class="stat-number" data-count="20">20</div>
+      <div class="stat-label">Melhorias UI/UX</div>
+    </div>
+    <div class="stat-card info reveal rd2 visible">
+      <iconify-icon icon="solar:bolt-bold-duotone" class="stat-icon"></iconify-icon>
+      <div class="stat-number" data-count="9">9</div>
+      <div class="stat-label" style="">Quick Wins</div>
+    </div>
+    <div class="stat-card good reveal rd3 visible">
+      <iconify-icon icon="solar:monitor-smartphone-bold-duotone" class="stat-icon"></iconify-icon>
+      <div class="stat-number" data-count="6">6</div>
+      <div class="stat-label" style="">Telas Cobertas</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+
+<!-- RESUMO EXECUTIVO -->
+<section class="section page-break" id="resumo">
+  <div class="section-label">01 · Executive Summary</div>
+  <h2 class="section-title">Resumo executivo</h2>
+  <p class="section-desc">Este documento evolui a análise inicial do app da Contabileasy (v1.1) para um <strong>roteiro objetivo de melhorias</strong>. Cada tela é tratada como um bloco independente, com problema identificado, princípio de UX violado, recomendação prática e orientação direta ao desenvolvedor responsável pela implementação.</p>
+
+  <div class="highlight">
+    <iconify-icon icon="solar:info-circle-bold-duotone"></iconify-icon>
+    <div>
+      <strong>Como ler este material:</strong> cada seção de tela contém três camadas - <em>o que observamos</em>, <em>o que precisa melhorar</em> e <em>como executar</em>. A leitura completa dá contexto estratégico; a consulta por ID (ex.: <code>UX-M-017</code>) permite ao dev trabalhar ajuste a ajuste, sem perder o panorama.
+    </div>
+  </div>
+
+  <h3 class="mt-32">Distribuição das melhorias</h3>
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-card-label">Severidade</div>
+      <div class="score-val" style="color:var(--critical)">25%</div>
+      <div class="score-bar"><div class="score-bar-fill" style="width:25%;background:var(--critical)"></div></div>
+      <div class="score-tag" style="color:var(--text-muted);font-size:13px">5 críticos · 9 altos · 6 médios</div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-label">Esforço de dev</div>
+      <div class="score-val" style="color:var(--good)">55%</div>
+      <div class="score-bar"><div class="score-bar-fill" style="width:55%;background:var(--good)"></div></div>
+      <div class="score-tag" style="color:var(--text-muted);font-size:13px">11 quick wins · 4 médios · 2 grandes · 3 absorvidos</div>
+    </div>
+    <div class="score-card">
+      <div class="score-card-label">Impacto no usuário</div>
+      <div class="score-val" style="color:var(--teal-dark)">Alto</div>
+      <div class="score-bar"><div class="score-bar-fill" style="width:92%;background:var(--teal)"></div></div>
+      <div class="score-tag" style="color:var(--text-muted);font-size:13px">Atinge fluxos centrais do app</div>
+    </div>
+  </div>
+
+  <!-- INJECTION:RESUMO - insert quick-overview cards here as blocks are produced -->
+</section>
+
+<hr class="divider">
+
+<!-- METODOLOGIA -->
+<section class="section page-break" id="metodologia">
+  <div class="section-label">02 · Framework de análise</div>
+  <h2 class="section-title">Metodologia aplicada</h2>
+  <p class="section-desc">As recomendações deste relatório são fundamentadas em análise técnica de UI/UX e validadas contra heurísticas consagradas da indústria.</p>
+
+  <div class="two-col">
+    <div class="grey-card">
+      <h4><iconify-icon icon="solar:shield-check-bold-duotone" style="color:var(--teal)"></iconify-icon> Heurísticas de referência</h4>
+      <ul>
+        <li>10 Heurísticas de Nielsen - usabilidade</li>
+        <li>Lei de Fitts - tamanho e alvo de toque</li>
+        <li>Lei de Hick - complexidade de decisão</li>
+        <li>Princípios Gestalt - agrupamento visual</li>
+        <li>WCAG 2.2 - acessibilidade e contraste</li>
+      </ul>
+    </div>
+    <div class="grey-card">
+      <h4><iconify-icon icon="solar:ranking-bold-duotone" style="color:var(--teal)"></iconify-icon> Critérios de severidade</h4>
+      <ul>
+        <li><strong style="color:var(--critical)">Crítico</strong> - bloqueia ou confunde tarefa central</li>
+        <li><strong style="color:var(--high)">Alto</strong> - fricção evidente, afeta conversão</li>
+        <li><strong style="color:var(--medium)">Médio</strong> - polimento necessário</li>
+        <li><strong style="color:var(--good)">Baixo</strong> - refinamento fino</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chips">
+    <span class="chip"><iconify-icon icon="solar:magnifer-bold-duotone"></iconify-icon> <strong>Diagnóstico técnico</strong></span>
+    <span class="chip"><iconify-icon icon="solar:clipboard-list-bold-duotone"></iconify-icon> <strong>Recomendação prática</strong></span>
+    <span class="chip"><iconify-icon icon="solar:ruler-angular-bold-duotone"></iconify-icon> <strong>Estimativa de esforço</strong></span>
+    <span class="chip"><iconify-icon icon="solar:gallery-minimalistic-bold-duotone"></iconify-icon> <strong>Referência visual</strong></span>
+  </div>
+
+  <div class="highlight">
+    <iconify-icon icon="solar:lightbulb-bold-duotone"></iconify-icon>
+    <div>
+      <strong>ID único por ajuste:</strong> cada recomendação recebe um identificador no padrão <code>UX-{severidade}-{nº}</code> - por exemplo <code>UX-C-001</code> (crítico), <code>UX-A-012</code> (alto), <code>UX-M-034</code> (médio). Isso permite ao dev referenciar ajustes em PRs e commits.
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ANÁLISE POR TELA -->
+<section class="section page-break" id="telas">
+  <div class="section-label">03 · Screen by screen</div>
+  <h2 class="section-title">Análise por tela</h2>
+  <p class="section-desc">Cada tela é um bloco independente. A estrutura é sempre a mesma: <strong>contexto da tela → problemas identificados → recomendações para o dev → referência visual ampliada dentro de cada achado</strong>.</p>
+
+  <!-- ============================================== -->
+  <!-- INJECTION:TELAS - SQUAD DROPS BLOCKS BELOW      -->
+  <!-- Template de bloco: ./templates/bloco-tela.html  -->
+  <!-- ============================================== -->
+
+  <!-- ============================================================= -->
+<!-- BLOCO 01 · Calendário de Pagamentos                           -->
+<!-- Telas afetadas: home (calendário + painel direito + modal)    -->
+<!-- IDs: UX-A-001, UX-C-002, UX-M-003, UX-A-004, UX-C-005          -->
+<!-- ============================================================= -->
+
+<article class="finding-group" id="tela-calendario-pagamentos" style="margin-top:40px">
+
+  <!-- Header da tela -->
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap">
+    <span class="badge badge-teal">Tela 01</span>
+    <h3 style="margin:0">Calendário de Pagamentos</h3>
+    <span class="badge badge-gray"><iconify-icon icon="solar:home-smile-bold-duotone"></iconify-icon>&nbsp;Home do app</span>
+  </div>
+  <p style="max-width:760px;margin-bottom:28px">
+    Tela principal do app e rosto do produto no dia a dia do cliente. Apresenta os pagamentos do mês em um calendário,
+    com os guias empilhados dentro da célula do dia de vencimento. Ao clicar num dia, um modal lista os guias daquele dia;
+    ao selecionar um guia, o modal fecha e o painel da direita exibe os detalhes (PDF, código de barras, status).
+    Esta seção identifica <strong>cinco pontos de evolução</strong> - dois críticos, dois de alto impacto e uma proposta
+    estrutural (drawer) que resolve os dois principais.
+  </p>
+
+  <!-- Screenshots em grid -->
+  <div class="screenshot-grid">
+    <div class="screenshot-card">
+      <img class="screenshot-img landscape" src="img_telas/01-calendario-visao-geral.png" alt="Calendário de Pagamentos - visão geral">
+      <div class="screenshot-cap">
+        <div class="cap-title">01 · Visão geral</div>
+        <div class="cap-text">Calendário mensal com guias empilhados dentro da célula do dia.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img landscape" src="img_telas/02-modal-dia-com-guias.png" alt="Modal listando guias do dia">
+      <div class="screenshot-cap">
+        <div class="cap-title">02 · Modal do dia</div>
+        <div class="cap-text">Ao clicar no dia, o modal lista os guias disponíveis.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img landscape" src="img_telas/03-painel-direito-detalhes.png" alt="Painel da direita com detalhes do guia">
+      <div class="screenshot-cap">
+        <div class="cap-title">03 · Painel da direita</div>
+        <div class="cap-text">Após selecionar, o painel mostra PDF, código de barras e status.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img landscape" src="img_telas/04-overflow-guias-cortados.png" alt="Overflow de guias na célula">
+      <div class="screenshot-cap">
+        <div class="cap-title">04 · Overflow</div>
+        <div class="cap-text">Evidência de <strong>UX-A-001</strong>: o terceiro guia é cortado na borda inferior da célula.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img landscape" src="img_telas/05-proposta-drawer-johan.png" alt="Proposta de drawer lateral">
+      <div class="screenshot-cap">
+        <div class="cap-title">05 · Proposta de drawer</div>
+        <div class="cap-text">Referência para <strong>UX-M-003</strong>: drawer com abas expansíveis por guia.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img landscape" src="img_telas/06-bug-status-invertido.png" alt="Bug ação invertida Pago / Não pago">
+      <div class="screenshot-cap">
+        <div class="cap-title">06 · Bug de status</div>
+        <div class="cap-text">Evidência de <strong>UX-C-005</strong>: clicar em "Marcar como não pago" marca como pago.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img landscape" src="img_telas/07-mockup-cores-status.png" alt="Mockup cores por status">
+      <div class="screenshot-cap">
+        <div class="cap-title">07 · Mockup de cores</div>
+        <div class="cap-text">Referência para <strong>UX-A-004</strong>: manter verde (pago) e vermelho (vencido); trocar azul de pendente por amarelo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== UX-A-001 =========== -->
+  <div class="finding finding-high" style="margin-top:32px">
+    <div class="finding-header">
+      <iconify-icon icon="solar:eye-closed-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-high">Alto</span>
+          <span class="badge badge-gray">UX-A-001</span>
+          <span class="badge badge-gray">Visibilidade</span>
+        </div>
+        <div class="finding-title">Guias ocultos por overflow na célula do dia</div>
+        <div class="finding-source">Nielsen · Visibilidade do estado do sistema</div>
+      </div>
+    </div>
+    <div class="finding-body">
+    <div class="screenshot-card" style="margin:18px 0 22px;max-width:860px">
+      <img class="screenshot-img" src="img_telas/04-overflow-guias-cortados.png" alt="Evidência · Overflow na célula do dia" style="max-height:520px;object-fit:contain;background:var(--surface);padding:12px">
+      <div class="screenshot-cap">
+        <div class="cap-title">Evidência · Overflow na célula do dia</div>
+        <div class="cap-text">Observe como o terceiro guia do dia 20 aparece cortado na borda inferior da célula, sem indicador visual de que há mais itens.</div>
+      </div>
+    </div>
+      <p>Quando um dia concentra três ou mais guias, a célula do calendário limita a altura e os itens adicionais ficam truncados na borda inferior, <strong>sem nenhum indicador de que há mais</strong>. O usuário não tem sinal visual de pagamentos além dos que aparecem.</p>
+      <p><strong>Impacto:</strong> risco real de perder vencimentos - especialmente em dias de múltiplos tributos (fechamento mensal com FGTS, DAS e DARF, por exemplo).</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-A-001</div>
+      <p style="margin-bottom:10px"><strong>Limitar a 2 guias visíveis por célula e exibir um chip contador para o restante.</strong></p>
+      <p style="font-size:13px">Dentro de cada célula do calendário, renderizar no máximo 2 cards de guia. Se houver mais, mostrar abaixo um chip no padrão <code>+ N guias</code> que, ao ser clicado, abre o drawer do dia (ver <code>UX-M-003</code>) com a lista completa. O chip deve ter cor neutra e <code>aria-label</code> descritivo para leitores de tela.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 1h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========== UX-C-002 =========== -->
+  <div class="finding finding-critical">
+    <div class="finding-header">
+      <iconify-icon icon="solar:danger-triangle-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-crit">Crítico</span>
+          <span class="badge badge-gray">UX-C-002</span>
+          <span class="badge badge-gray">Feedback visual</span>
+        </div>
+        <div class="finding-title">Atualização do painel direito é imperceptível ao trocar de guia</div>
+        <div class="finding-source">Nielsen · Visibilidade do estado do sistema</div>
+      </div>
+    </div>
+    <div class="finding-body">
+    <div class="two-col" style="margin:18px 0 22px">
+      <div class="screenshot-card">
+        <img class="screenshot-img" src="img_telas/02-modal-dia-com-guias.png" alt="Antes · Modal aberto" style="max-height:380px;object-fit:contain;background:var(--surface);padding:10px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Antes · Modal aberto</div>
+          <div class="cap-text">Usuário clica num guia dentro do modal.</div>
+        </div>
+      </div>
+      <div class="screenshot-card">
+        <img class="screenshot-img" src="img_telas/03-painel-direito-detalhes.png" alt="Depois · Painel atualizado" style="max-height:380px;object-fit:contain;background:var(--surface);padding:10px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Depois · Painel atualizado</div>
+          <div class="cap-text">O painel da direita é atualizado, mas a estrutura é sempre a mesma - troca silenciosa.</div>
+        </div>
+      </div>
+    </div>
+      <p>Ao clicar num dia do calendário, abre um modal com a lista de guias. Selecionar um guia fecha o modal e atualiza o painel da direita com as informações daquela guia - comportamento funcional correto. O problema aparece quando o usuário volta ao calendário, reabre o modal no mesmo dia e seleciona um <strong>segundo guia</strong>: a coluna da direita é atualizada, mas como todas as guias compartilham a mesma estrutura visual (nome do arquivo, código de barras, status), <strong>a troca é praticamente indistinguível a olho nu</strong>. Nomes de arquivo parecidos (<code>guia-darf-03-2026.pdf</code> vs <code>guia-das-03-2026.pdf</code>) reforçam a ambiguidade.</p>
+      <p><strong>Impacto:</strong> o usuário perde a referência de qual guia está ativa no painel. Risco alto de copiar o código de barras errado, baixar o PDF errado ou marcar o status na guia errada.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-C-002</div>
+      <p style="margin-bottom:10px"><strong>A correção definitiva é estrutural e está em <code>UX-M-003</code> (drawer).</strong></p>
+      <p style="font-size:13px">Como mitigação imediata enquanto o drawer não é implementado, dar <strong>identidade visual explícita ao guia ativo no painel direito</strong>: exibir no topo um cabeçalho destacado com o <em>tipo do tributo</em> (FGTS, DAS, DARF) em cor e ícone próprios, e uma barra de cor superior que indique o status. Assim, mesmo que a estrutura dos campos se repita, o usuário reconhece imediatamente qual guia está vendo.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço M · Médio (2-4h mitigação · 1-2 dias drawer)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== UX-M-003 =========== -->
+  <div class="finding finding-medium">
+    <div class="finding-header">
+      <iconify-icon icon="solar:side-arrow-right-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-medium">Solução estrutural</span>
+          <span class="badge badge-gray">UX-M-003</span>
+          <span class="badge badge-teal">Proposto pelo cliente</span>
+        </div>
+        <div class="finding-title">Drawer lateral com abas expansíveis - resolve UX-A-001 e UX-C-002</div>
+        <div class="finding-source">Proposta direta do cliente · conforme referência no Print 05</div>
+      </div>
+    </div>
+    <div class="finding-body">
+    <div class="screenshot-card" style="margin:18px 0 22px;max-width:860px">
+      <img class="screenshot-img" src="img_telas/05-proposta-drawer-johan.png" alt="Proposta visual · Drawer lateral" style="max-height:520px;object-fit:contain;background:var(--surface);padding:12px">
+      <div class="screenshot-cap">
+        <div class="cap-title">Proposta visual · Drawer lateral</div>
+        <div class="cap-text">Referência proposta pelo cliente: drawer à direita com os guias do dia como cards, expansíveis inline, com cor e tipo do tributo.</div>
+      </div>
+    </div>
+      <p>Substituir o modal centralizado por um <strong>drawer que desliza da direita</strong> ao clicar num dia com guias. O drawer lista os guias como cards empilhados; cada card mostra tipo do tributo (FGTS/DAS/DARF), nome do arquivo e cor de status. Ao clicar num card, ele <strong>se expande inline</strong>, revelando download, código de barras e seletor de status - tudo sem sair do drawer e sem depender do painel lateral.</p>
+      <p><strong>Por que resolve os dois problemas de uma vez:</strong></p>
+      <p>A identidade do guia ativo passa a ser o próprio card expandido - não mais um painel genérico compartilhado. O usuário sempre vê, de maneira explícita, <strong>qual card está aberto</strong>. Isso substitui a dependência cognitiva de "perceber que o conteúdo do painel mudou" por "ver qual card está expandido" - muito mais barato para o cérebro. E o overflow de guias some porque o drawer acomoda quantos itens forem necessários com scroll.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-M-003</div>
+      <p style="margin-bottom:10px"><strong>Implementar drawer lateral single-open em substituição ao modal.</strong></p>
+      <p style="font-size:13px">Largura ~400-440px, slide-in da direita com overlay semitransparente. Cards em accordion single-open (abrir um fecha os demais). Cabeçalho fixo do drawer com data do dia e botão de fechar. Cada card do guia deve ter: ícone e label do tributo, nome do arquivo, chip de status colorido (ver <code>UX-A-004</code>). Ao expandir, revelar download do PDF, código de barras com botão copiar, e o seletor de status corrigido (ver <code>UX-C-005</code>).</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço L · Alto (1-2 dias de dev)</span>
+        <span class="badge badge-gray">Componente: Drawer Radix / Shadcn</span>
+      </div>
+      <div class="highlight" style="margin-top:14px">
+        <iconify-icon icon="solar:lightbulb-bold-duotone"></iconify-icon>
+        <div style="font-size:13px">
+          <strong>Atenção ao ROI:</strong> este é o ajuste de <strong>maior impacto</strong> desta tela - resolve duas dores de uma vez e prepara o terreno para toda a evolução da home. Recomendamos priorizar no Sprint 2, depois dos quick-wins do Sprint 1.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== UX-A-004 =========== -->
+  <div class="finding finding-high">
+    <div class="finding-header">
+      <iconify-icon icon="solar:palette-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-high">Alto</span>
+          <span class="badge badge-gray">UX-A-004</span>
+          <span class="badge badge-gray">Cor semântica</span>
+        </div>
+        <div class="finding-title">Azul de "pendente" não comunica urgência - substituir por amarelo</div>
+        <div class="finding-source">Preattentive attributes · Convenção semafórica verde → amarelo → vermelho</div>
+      </div>
+    </div>
+    <div class="finding-body">
+    <div class="screenshot-card" style="margin:18px 0 22px;max-width:860px">
+      <img class="screenshot-img" src="img_telas/07-mockup-cores-status.png" alt="Mockup de referência · Cores por status" style="max-height:520px;object-fit:contain;background:var(--surface);padding:12px">
+      <div class="screenshot-cap">
+        <div class="cap-title">Mockup de referência · Cores por status</div>
+        <div class="cap-text">No exemplo: <strong>Contabileasy em vermelho</strong> (vencido, já correto) e <strong>guia-darf em verde</strong> (pago, já correto). O <strong>guia-das segue em azul</strong> - justamente a cor que deve ser <strong>substituída por amarelo</strong> para comunicar "atenção".</div>
+      </div>
+    </div>
+      <p>Hoje o app já usa três cores distintas para status de guia: <strong style="color:#15803D">verde</strong> para pagas, <strong style="color:#B91C1C">vermelho</strong> para vencidas e <strong style="color:#1E40AF">azul</strong> para pendentes. As duas primeiras estão conceitualmente corretas e devem ser mantidas - <strong>o problema está no azul usado para pendentes</strong>.</p>
+      <p>Azul transmite a sensação de "documento arquivado, neutro, sem urgência" - o oposto do que um guia pendente precisa comunicar. Uma guia pendente é, por definição, algo que exige atenção antes de virar vencida. O <strong>amarelo</strong>, por outro lado, é o sinal universal de "atenção" (semáforo, placas de trânsito, avisos de sistema) e dispara um pré-atentivo completamente diferente: em vez de <em>"mais um documento solto na tela"</em>, o cérebro lê como <em>"isso aqui precisa da sua ação"</em>.</p>
+      <p><strong>Impacto:</strong> o calendário hoje mostra guias, mas não <strong>prioriza visualmente</strong> o que precisa ser pago. Com a troca, a home vira um semáforo financeiro instantâneo - o usuário abre o app, bate o olho no mês e já sabe exatamente o que fazer. A escala passa a ser coerente: <strong style="color:#15803D">verde</strong> (seguro) → <strong style="color:#B45309">amarelo</strong> (atenção) → <strong style="color:#B91C1C">vermelho</strong> (urgente).</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-A-004</div>
+      <p style="margin-bottom:10px"><strong>Substituir o azul dos guias pendentes por amarelo.</strong></p>
+      <p style="font-size:13px">O <strong style="color:#15803D">verde</strong> de "Pago" e o <strong style="color:#B91C1C">vermelho</strong> de "Vencida" já estão aplicados corretamente - basta conferir se o hex bate com os tokens sugeridos abaixo (ajuste fino opcional). A mudança principal é o <strong>pendente</strong>: trocar os tokens azuis atuais pelos amarelos da tabela. Aplicar em <strong>dois lugares</strong>: blocos dentro da célula do calendário e cards dentro do drawer (<code>UX-M-003</code>) - consistência de leitura em toda a home.</p>
+
+      <div class="table-wrap"><table class="ptable" style="margin-top:14px;margin-bottom:0">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Preenchimento</th>
+            <th>Borda</th>
+            <th>Texto</th>
+            <th>Ícone Solar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="issue"><strong style="color:#15803D">Pago</strong></td>
+            <td><code>#DCFCE7</code></td>
+            <td><code>#16A34A</code></td>
+            <td><code>#15803D</code></td>
+            <td><code>check-circle-bold-duotone</code></td>
+          </tr>
+          <tr>
+            <td class="issue"><strong style="color:#B45309">Pendente</strong></td>
+            <td><code>#FEF3C7</code></td>
+            <td><code>#F59E0B</code></td>
+            <td><code>#B45309</code></td>
+            <td><code>clock-circle-bold-duotone</code></td>
+          </tr>
+          <tr>
+            <td class="issue"><strong style="color:#B91C1C">Vencida</strong></td>
+            <td><code>#FEE2E2</code></td>
+            <td><code>#DC2626</code></td>
+            <td><code>#B91C1C</code></td>
+            <td><code>danger-triangle-bold-duotone</code></td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 2h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win com alto retorno visual</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== UX-C-005 =========== -->
+  <div class="finding finding-critical">
+    <div class="finding-header">
+      <iconify-icon icon="solar:bug-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-crit">Crítico</span>
+          <span class="badge badge-gray">UX-C-005</span>
+          <span class="badge badge-gray">Bug funcional</span>
+        </div>
+        <div class="finding-title">Ações "Pago" e "Marcar como não pago" com comportamento invertido (apenas em múltiplos guias)</div>
+        <div class="finding-source">Bug de render · Loop com chave duplicada ou closure incorreta</div>
+      </div>
+    </div>
+    <div class="finding-body">
+    <div class="screenshot-card" style="margin:18px 0 22px;max-width:860px">
+      <img class="screenshot-img" src="img_telas/06-bug-status-invertido.png" alt="Evidência · Comportamento invertido" style="max-height:520px;object-fit:contain;background:var(--surface);padding:12px">
+      <div class="screenshot-cap">
+        <div class="cap-title">Evidência · Comportamento invertido</div>
+        <div class="cap-text">Após clicar em "Marcar como não pago", o status foi aplicado como PAGO (checkmark verde). O clique em "Pago" antes disso não havia produzido efeito.</div>
+      </div>
+    </div>
+      <p><strong>Passos para reproduzir:</strong></p>
+      <ul>
+        <li>Abrir um dia que tenha <strong>2 ou mais guias</strong></li>
+        <li>Selecionar qualquer guia da lista no modal</li>
+        <li>Clicar em <strong>"Pago"</strong> → <em>nada acontece</em>, o status não muda</li>
+        <li>Clicar em <strong>"Marcar como não pago"</strong> → o guia é marcado como <strong>pago</strong> (checkbox verde aparece, tag PAGO é aplicada)</li>
+      </ul>
+      <p style="margin-top:10px"><strong>Importante:</strong> o bug <strong>não ocorre</strong> em dias com um único guia. Isso sugere que o problema está no loop de render de múltiplas guias - provavelmente na <code>key</code> do <code>.map()</code> ou em uma closure que captura o guia errado.</p>
+      <p><strong>Impacto:</strong> bug funcional crítico - pode causar inconsistência de dados (marcar paga a guia errada, ou não conseguir alterar o status de nenhuma). Compromete a credibilidade do app num fluxo central.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-C-005</div>
+      <p style="margin-bottom:10px"><strong>Investigar e corrigir o handler de status no componente que renderiza a lista de guias.</strong></p>
+      <p style="font-size:13px">Três hipóteses a verificar, em ordem de probabilidade:</p>
+      <ol style="font-size:13px;padding-left:20px;margin-top:8px">
+        <li style="margin-bottom:6px">A <code>key</code> do <code>.map()</code> está usando o <strong>índice</strong> em vez do <strong>id da guia</strong>. Isso faz o React reaproveitar o DOM de forma incorreta entre renders.</li>
+        <li style="margin-bottom:6px">O <code>onClick</code> dos botões está capturando uma <strong>closure antiga</strong> do loop - o botão "Pago" pode estar apontando para o handler do último item iterado.</li>
+        <li>O estado do status está sendo compartilhado entre instâncias (state lifted no nível errado). Cada guia deve ter seu próprio estado isolado ou receber <code>guiaId</code> como argumento no handler.</li>
+      </ol>
+      <p style="font-size:13px;margin-top:10px"><strong>Checagem prática:</strong> abrir o React DevTools na lista de guias, clicar em "Pago" num guia, e observar qual componente efetivamente dispara o re-render. Se o componente que renderiza é diferente do esperado, a <code>key</code> está errada.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 2h investigação + fix)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win - resolve inconsistência de dados</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- EXTENSÃO BLOCO 01 · Mobile e Legenda                          -->
+  <!-- IDs: UX-A-006, UX-M-007, UX-A-008, UX-M-009                    -->
+  <!-- ============================================================= -->
+
+  <div style="margin-top:56px;padding-top:40px;border-top:1px dashed var(--border-2)">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <span style="width:24px;height:2px;background:var(--teal);border-radius:2px;display:inline-block"></span>
+      <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--teal-dark);font-family:var(--font-body)">Tela 01 · continuação</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap">
+      <h3 style="margin:0">Mobile e Legenda</h3>
+      <span class="badge badge-gray"><iconify-icon icon="solar:smartphone-bold-duotone"></iconify-icon>&nbsp;Viewport mobile</span>
+      <span class="badge badge-gray"><iconify-icon icon="solar:info-circle-bold-duotone"></iconify-icon>&nbsp;Modal de legenda</span>
+    </div>
+    <p style="max-width:760px;margin-bottom:28px">
+      Quatro ajustes adicionais na mesma tela - dois voltados à experiência mobile e dois ao modal de legenda acionado pelo botão <code>ⓘ</code>. No mobile, o overflow identificado em <code>UX-A-001</code> fica ainda mais severo por causa do espaço limitado; a proposta é deixar o calendário mais limpo com badges contadores. Já o modal de legenda combina copy confuso com layout totalmente quebrado em telas pequenas - a saída é substituí-lo por uma legenda inline fixa.
+    </p>
+  </div>
+
+  <!-- =========== UX-A-006 =========== -->
+  <div class="finding finding-high">
+    <div class="finding-header">
+      <iconify-icon icon="solar:smartphone-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-high">Alto</span>
+          <span class="badge badge-gray">UX-A-006</span>
+          <span class="badge badge-gray">Mobile</span>
+        </div>
+        <div class="finding-title">Nomes de guia lotam a célula do dia no mobile</div>
+        <div class="finding-source">Relacionado a UX-A-001 · Mesma patologia, severidade maior por menos espaço</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:460px">
+        <img class="screenshot-img" src="img_telas/17-mobile-estado-atual.png" alt="Estado atual do calendário no mobile" style="max-height:620px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Estado atual · mobile</div>
+          <div class="cap-text">O nome do arquivo da guia já consome quase toda a largura disponível da célula do dia - com duas ou mais guias, o overflow é inevitável.</div>
+        </div>
+      </div>
+      <p>O calendário mobile replica o padrão desktop de exibir o <strong>nome completo do arquivo da guia dentro da célula do dia</strong>. Como a largura útil de cada célula é de apenas alguns caracteres, basta ter duas guias para gerar truncamento severo, quebra visual e ruído. É a mesma patologia do <code>UX-A-001</code>, mas <strong>mais grave</strong> porque o real estate é muito menor.</p>
+      <p><strong>Impacto:</strong> no dispositivo que o usuário mais usa no dia a dia (celular), a tela principal do app fica visualmente apertada justamente nos dias mais importantes - aqueles com múltiplos vencimentos.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-A-006</div>
+      <p style="margin-bottom:10px"><strong>Mobile deve ter tratamento próprio - ver solução estrutural em UX-M-007.</strong></p>
+      <p style="font-size:13px">No mobile, o padrão recomendado é <strong>não mostrar o nome da guia dentro da célula</strong>. Em vez disso, o dia recebe um badge contador que sinaliza quantos pagamentos existem naquela data e a cor do status mais urgente. A lista detalhada fica em uma seção dedicada abaixo do calendário (ver <code>UX-M-007</code>).</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço absorvido por UX-M-007</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== UX-M-007 =========== -->
+  <div class="finding finding-medium">
+    <div class="finding-header">
+      <iconify-icon icon="solar:widget-add-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-medium">Solução estrutural</span>
+          <span class="badge badge-gray">UX-M-007</span>
+          <span class="badge badge-teal">Proposto pelo cliente</span>
+        </div>
+        <div class="finding-title">Mobile: badge contador no dia + seção "Próximos vencimentos" abaixo</div>
+        <div class="finding-source">Proposta direta do cliente · conforme referência no Print 19</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="two-col" style="margin:18px 0 22px">
+        <div class="screenshot-card">
+          <img class="screenshot-img" src="img_telas/19-mobile-proposta-badge-contador.png" alt="Proposta mobile - calendário limpo com badge" style="max-height:620px;object-fit:contain;background:var(--surface);padding:10px">
+          <div class="screenshot-cap">
+            <div class="cap-title">Calendário + Próximos vencimentos</div>
+            <div class="cap-text">Dia 09 com badge teal "2" (pendentes); dia 19 com badge vermelho "1" (vencido). Lista agrupada por data abaixo.</div>
+          </div>
+        </div>
+        <div class="screenshot-card">
+          <img class="screenshot-img" src="img_telas/20-mobile-drawer-lista.png" alt="Drawer mobile" style="max-height:620px;object-fit:contain;background:var(--surface);padding:10px">
+          <div class="screenshot-cap">
+            <div class="cap-title">Drawer mobile · lista</div>
+            <div class="cap-text">Mesmo componente do drawer desktop (UX-M-003), responsivo - ocupa a largura do viewport no celular.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-card" style="margin:0 0 22px;max-width:460px">
+        <img class="screenshot-img" src="img_telas/21-mobile-drawer-expandido.png" alt="Drawer mobile com card expandido" style="max-height:620px;object-fit:contain;background:var(--surface);padding:10px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Drawer mobile · card expandido</div>
+          <div class="cap-text">Ao clicar no DAS, o card se expande inline revelando PDF, código de barras e status - mesmo comportamento do desktop.</div>
+        </div>
+      </div>
+
+      <p>A proposta do cliente para mobile tem <strong>três camadas complementares</strong> que, juntas, transformam a home em um painel de leitura imediata:</p>
+      <p><strong>1. Calendário limpo com badge contador.</strong> A célula do dia deixa de mostrar o nome das guias. No lugar, um pequeno badge no canto superior indica <strong>quantas guias</strong> existem naquela data. A cor do badge segue o status mais urgente presente no dia - verde se tudo pago, amarelo se há pendentes, vermelho se há alguma vencida. O mês inteiro passa a funcionar como um <strong>mapa de calor</strong> financeiro.</p>
+      <p><strong>2. Seção "Próximos vencimentos" abaixo do calendário.</strong> Lista agrupada por data, <strong>filtrada apenas para guias não-pagas</strong>. Usa os cards coloridos da paleta semafórica (amarelo para pendentes, vermelho para vencidas). Resolve dois níveis de leitura: panorâmica no calendário e acionável na lista.</p>
+      <p><strong>3. Drawer idêntico ao desktop.</strong> Ao clicar num dia do calendário, abre o <strong>mesmo drawer</strong> definido em <code>UX-M-003</code> - só que responsivo, ocupando praticamente a largura inteira do viewport no celular. Cards de guia empilhados com cores, expandem inline ao toque.</p>
+      <div class="highlight" style="margin-top:14px">
+        <iconify-icon icon="solar:lightbulb-bold-duotone"></iconify-icon>
+        <div style="font-size:13.5px">
+          <strong>Regra importante de negócio:</strong> quando uma guia é marcada como paga, ela deve <strong>sair</strong> da seção "Próximos vencimentos" (pois essa seção é sobre pendências). Mas ela <strong>continua acessível no drawer</strong> do dia correspondente, agora exibida como card <strong>verde</strong> - garantindo que o histórico não desapareça.
+        </div>
+      </div>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-M-007</div>
+      <p style="margin-bottom:10px"><strong>Implementar tratamento mobile-first para o calendário com três entregáveis.</strong></p>
+      <p style="font-size:13px"><strong>Entregável A - Badge contador na célula do dia:</strong> componente pequeno, posicionado absoluto no canto superior direito. Cor derivada do status mais urgente do dia (vencido &gt; pendente &gt; pago). Acessível via <code>aria-label</code> descritivo.</p>
+      <p style="font-size:13px"><strong>Entregável B - Seção "Próximos vencimentos":</strong> lista agrupada por data, ordenada crescente. Filtra apenas guias com status diferente de "pago". Cada item é um card colorido (amarelo para pendente, vermelho para vencido) que, ao clicar, abre o drawer do dia correspondente com aquele guia pré-expandido.</p>
+      <p style="font-size:13px"><strong>Entregável C - Drawer responsivo:</strong> mesmo componente do <code>UX-M-003</code>. No breakpoint mobile, ocupa ~92% da largura do viewport e tem handle superior opcional para arrastar-para-fechar. Animação de entrada da direita mantém-se.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço L · Alto (2-3 dias de dev)</span>
+        <span class="badge badge-gray">Depende de UX-M-003 (drawer base) e UX-A-004 (tokens de cor)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== UX-A-008 =========== -->
+  <div class="finding finding-high">
+    <div class="finding-header">
+      <iconify-icon icon="solar:chat-square-call-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-high">Alto</span>
+          <span class="badge badge-gray">UX-A-008</span>
+          <span class="badge badge-gray">Copy</span>
+          <span class="badge badge-gray">Responsividade</span>
+        </div>
+        <div class="finding-title">Modal "Legenda" combina copy confuso com layout quebrado no mobile</div>
+        <div class="finding-source">Nielsen · Match between system and the real world (linguagem) + Responsividade</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="two-col" style="margin:18px 0 22px">
+        <div class="screenshot-card">
+          <img class="screenshot-img" src="img_telas/24-modal-legenda-desktop.png" alt="Modal de legenda no desktop" style="max-height:420px;object-fit:contain;background:var(--surface);padding:10px">
+          <div class="screenshot-cap">
+            <div class="cap-title">Desktop · copy confuso</div>
+            <div class="cap-text">"No vencimento, a vencer ou vencido, porém pago" - três condições temporais diferentes, todas pagas. Confunde em vez de esclarecer.</div>
+          </div>
+        </div>
+        <div class="screenshot-card">
+          <img class="screenshot-img" src="img_telas/25-modal-legenda-mobile-quebrado.png" alt="Modal de legenda quebrado no mobile" style="max-height:620px;object-fit:contain;background:var(--surface);padding:10px">
+          <div class="screenshot-cap">
+            <div class="cap-title">Mobile · totalmente quebrado</div>
+            <div class="cap-text">Título truncado, barra lateral de navegação vazada por trás, tipografia estourada - a tela fica visualmente rachada.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-card" style="margin:0 0 22px;max-width:440px">
+        <img class="screenshot-img" src="img_telas/23-botao-info-calendario.png" alt="Botão info ao lado da data" style="max-height:320px;object-fit:contain;background:var(--surface);padding:10px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Gatilho · botão ⓘ</div>
+          <div class="cap-text">O botão ao lado de "ABR/2026" abre o modal - um clique necessário para entender algo que deveria estar sempre visível.</div>
+        </div>
+      </div>
+
+      <p>O botão <code>ⓘ</code> ao lado do mês abre um modal de legenda com <strong>dois problemas simultâneos</strong>:</p>
+      <p><strong>Problema de linguagem.</strong> As descrições das cores tentam cobrir todas as condições temporais possíveis e terminam confundindo o leitor:</p>
+      <ul>
+        <li><em>"No vencimento, a vencer ou vencido, porém pago"</em> → é só "Pago", em qualquer contexto temporal</li>
+        <li><em>"No vencimento ou a vencer e não pago"</em> → é só "Pendente"</li>
+        <li><em>"Vencido e não pago"</em> → esta está clara</li>
+      </ul>
+      <p>O esforço em descrever o estado combinado (quando venceu + se pagou) não ajuda - o usuário só precisa saber <strong>o estado final</strong>: Pago, Pendente ou Vencido.</p>
+      <p><strong>Problema de layout no mobile.</strong> O modal não é responsivo. No celular, o título quebra linha de forma estranha, o conteúdo transborda, a sidebar de navegação aparece por trás (vazando elementos visuais), e a tipografia é cortada. O usuário vê uma tela rachada.</p>
+      <p><strong>Impacto:</strong> o componente que deveria ajudar a entender o calendário acaba <strong>adicionando fricção</strong> - seja pela redação, seja pela experiência mobile. É fácil resolver os dois problemas de uma vez com a proposta do <code>UX-M-009</code>.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-A-008</div>
+      <p style="margin-bottom:10px"><strong>Não corrigir este modal - removê-lo e usar a solução de UX-M-009.</strong></p>
+      <p style="font-size:13px">Tentar consertar o copy + deixar o modal responsivo é esforço desperdiçado. A estratégia é <strong>eliminar o modal inteiro</strong> e substituí-lo por uma legenda inline fixa abaixo do calendário, resolvendo os dois problemas com menos código e menos componentes na árvore.</p>
+      <p style="font-size:13px"><strong>Sugestão de destino para a seção "Documentos":</strong> a lista "DAS - Documento de Arrecadação do Simples Nacional" e similares tem valor e não precisa ser descartada. Pode migrar para um <strong>tooltip no próprio card do guia</strong> (ao passar o mouse/manter o toque no tipo do tributo, mostra a definição) ou virar uma FAQ acessível por link no rodapé do app.</p>
+    </div>
+  </div>
+
+  <!-- =========== UX-M-009 =========== -->
+  <div class="finding finding-medium">
+    <div class="finding-header">
+      <iconify-icon icon="solar:layers-minimalistic-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-medium">Solução estrutural</span>
+          <span class="badge badge-gray">UX-M-009</span>
+          <span class="badge badge-teal">Proposto pelo cliente</span>
+        </div>
+        <div class="finding-title">Substituir o modal por uma legenda inline compacta abaixo do calendário</div>
+        <div class="finding-source">Proposta direta do cliente · conforme referência no Print 26</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:760px">
+        <img class="screenshot-img" src="img_telas/26-proposta-legenda-inline.png" alt="Proposta de legenda inline" style="max-height:220px;object-fit:contain;background:var(--surface);padding:14px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Proposta · legenda inline</div>
+          <div class="cap-text">Três chips horizontais, sempre visíveis: ponto vermelho · VENCIDO · ponto amarelo · PENDENTE DE PAGAMENTO · ponto verde · PAGO.</div>
+        </div>
+      </div>
+
+      <p>Remover completamente o modal e o botão <code>ⓘ</code>. No lugar, adicionar uma <strong>faixa de legenda inline</strong> logo abaixo do calendário - sempre visível, compacta, com três indicadores horizontais:</p>
+      <p style="margin-left:16px;border-left:3px solid var(--border-2);padding:12px 16px;background:var(--surface);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:13px">
+        <span style="color:#DC2626">●</span> VENCIDO &nbsp;&nbsp;·&nbsp;&nbsp; <span style="color:#F59E0B">●</span> PENDENTE DE PAGAMENTO &nbsp;&nbsp;·&nbsp;&nbsp; <span style="color:#16A34A">●</span> PAGO
+      </p>
+      <p><strong>Benefícios acumulados:</strong></p>
+      <ul>
+        <li><strong>Elimina um componente quebrado</strong> - o modal responsivo inteiro sai de cena, sem necessidade de correção</li>
+        <li><strong>Elimina a fricção do clique</strong> - a legenda que antes exigia abrir um modal agora está à vista o tempo todo</li>
+        <li><strong>Copy enxuto</strong> - uma palavra-estado por cor, sem descrições temporais</li>
+        <li><strong>Funciona em qualquer viewport</strong> - três chips em linha no desktop, podem quebrar em duas linhas no mobile se necessário</li>
+        <li><strong>Reforça o aprendizado</strong> - o usuário vê a legenda enquanto olha para o calendário, associando cor → significado de forma imediata</li>
+      </ul>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-M-009</div>
+      <p style="margin-bottom:10px"><strong>Remover modal + botão ⓘ; inserir legenda inline abaixo do calendário.</strong></p>
+      <p style="font-size:13px"><strong>Layout:</strong> uma faixa horizontal ocupando a largura do calendário, padding vertical ~12px, fundo neutro ou transparente, alinhamento à esquerda ou centralizado. Três indicadores como <strong>dot + label</strong>, separados por espaço generoso ou ponto mediano.</p>
+      <p style="font-size:13px"><strong>Responsividade:</strong> no mobile, os três chips podem ficar em linha se couberem; se não couberem, quebrar em duas linhas (dois em cima, um embaixo) sem perder legibilidade. Fonte em caixa alta, letter-spacing leve, cor do texto em cinza médio.</p>
+      <p style="font-size:13px"><strong>Cores dos dots:</strong> os mesmos tokens do <code>UX-A-004</code>. Consistência total entre legenda, cards de guia no calendário e cards dentro do drawer.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 2h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win - remove componente + resolve dois problemas</span>
+      </div>
+    </div>
+  </div>
+
+
+</article>
+
+<!-- ============================================================= -->
+<!-- TELA 02 · DOCUMENTOS                                          -->
+<!-- IDs: UX-M-010, UX-A-011, UX-C-012, UX-A-013                    -->
+<!-- ============================================================= -->
+
+<article class="finding-group" id="tela-documentos" style="margin-top:72px;padding-top:56px;border-top:2px solid var(--border-2)">
+
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap">
+    <span class="badge badge-teal">Tela 02</span>
+    <h3 style="margin:0">Documentos</h3>
+    <span class="badge badge-gray"><iconify-icon icon="solar:folder-bold-duotone"></iconify-icon>&nbsp;Centro de documentos</span>
+  </div>
+  <p style="max-width:760px;margin-bottom:28px">
+    Página onde o cliente acessa todos os documentos da empresa - guias fiscais (DAS, DARF, impostos em geral) convivem com documentos estáticos (Alvará, Cartão CNPJ, QSA, Contrato Social). A análise identifica <strong>quatro pontos</strong>: uma inadequação estrutural (colunas que não se aplicam a todos os tipos), duas instâncias do mesmo padrão de modal info quebrado no mobile (um deles com bug crítico de z-index) e a ausência de sinalização de status na listagem de guias - que força o usuário a rolar horizontalmente para descobrir o que está pago ou vencido.
+  </p>
+
+  <!-- Screenshot overview -->
+  <div class="screenshot-grid">
+    <div class="screenshot-card">
+      <img class="screenshot-img" src="img_telas/27-documentos-mobile-colunas.png" alt="Lista de documentos no mobile" style="max-height:480px;object-fit:contain;background:var(--surface);padding:10px">
+      <div class="screenshot-cap">
+        <div class="cap-title">01 · Listagem mobile</div>
+        <div class="cap-text">Colunas "Data" aparecem em documentos que não têm vencimento - ruído.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img" src="img_telas/28-modal-info-atualizar-mobile.png" alt="Modal info Atualizar quebrado" style="max-height:480px;object-fit:contain;background:var(--surface);padding:10px">
+      <div class="screenshot-cap">
+        <div class="cap-title">02 · Modal "Atualizar"</div>
+        <div class="cap-text">Título truncado, layout estourado - mesma patologia do modal de legenda.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img" src="img_telas/29-modal-pasta-empresa-zindex.png" alt="Bug z-index modal Documentos Empresa" style="max-height:480px;object-fit:contain;background:var(--surface);padding:10px">
+      <div class="screenshot-cap">
+        <div class="cap-title">03 · Bug Z-INDEX</div>
+        <div class="cap-text">Modal renderiza <strong>atrás</strong> do menu lateral. Crítico.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img" src="img_telas/30-guias-lista-sem-status.png" alt="Guias sem status visível" style="max-height:400px;object-fit:contain;background:var(--surface);padding:10px">
+      <div class="screenshot-cap">
+        <div class="cap-title">04 · Guias sem status</div>
+        <div class="cap-text">No primeiro contato, impossível saber se a guia está paga ou vencida.</div>
+      </div>
+    </div>
+    <div class="screenshot-card">
+      <img class="screenshot-img" src="img_telas/31-guias-lista-scroll-status.png" alt="Status só visível após scroll horizontal" style="max-height:400px;object-fit:contain;background:var(--surface);padding:10px">
+      <div class="screenshot-cap">
+        <div class="cap-title">05 · Status após scroll</div>
+        <div class="cap-text">Só rolando horizontalmente o usuário descobre "VENCIDO" / "A PAGAR".</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UX-M-010 -->
+  <div class="finding finding-medium" style="margin-top:32px">
+    <div class="finding-header">
+      <iconify-icon icon="solar:filter-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-medium">Médio</span>
+          <span class="badge badge-gray">UX-M-010</span>
+          <span class="badge badge-gray">Arquitetura de informação</span>
+        </div>
+        <div class="finding-title">Colunas "Data de Vencimento" e "Status" em documentos que não as têm</div>
+        <div class="finding-source">Nielsen · Aesthetic and minimalist design</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:460px">
+        <img class="screenshot-img" src="img_telas/27-documentos-mobile-colunas.png" alt="Documentos com colunas desnecessárias" style="max-height:580px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Documentos estáticos com colunas fiscais</div>
+          <div class="cap-text">Alvará, CNPJ, QSA não têm vencimento nem status de pagamento - mas as colunas aparecem assim mesmo.</div>
+        </div>
+      </div>
+      <p>A tabela de documentos usa um layout rígido: mostra sempre as mesmas colunas - <strong>Nome</strong>, <strong>Data de Vencimento</strong> e <strong>Status</strong> - independentemente do tipo de documento listado. Isso funciona para guias fiscais (DAS, DARF, impostos em geral), que de fato têm vencimento e status. Mas falha para documentos estáticos como <strong>Alvará, Cartão CNPJ, QSA, Contrato Social</strong> - que existem, mas não têm nenhum desses atributos. O resultado são colunas vazias ou com dados que não se aplicam, gerando ruído visual e confusão sobre o que cada campo significa.</p>
+      <p><strong>Impacto:</strong> a experiência perde nitidez. O usuário deveria olhar para uma lista de CNPJs/Alvarás e ver apenas o que importa (nome, data de adição, talvez emissor). A presença de colunas irrelevantes polui a leitura e abre espaço para dúvidas do tipo <em>"por que esse alvará está sem status?"</em>.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-M-010</div>
+      <p style="margin-bottom:10px"><strong>Renderizar colunas condicionalmente conforme o tipo de documento da pasta ativa.</strong></p>
+      <p style="font-size:13px">Cada categoria de documento tem uma natureza diferente. Guias fiscais são <strong>vivos</strong> (têm prazo, mudam de status). Documentos institucionais são <strong>estáticos</strong> (só existem). A tabela precisa refletir isso: em pastas de guias, mostrar Nome + Data de Vencimento + Status; em pastas de documentos institucionais, mostrar Nome + Data de Upload/Atualização (sem Status).</p>
+      <p style="font-size:13px"><strong>Sugestão de regra:</strong> a configuração das colunas pode viver no próprio tipo/categoria da pasta - um metadado <code>hasDueDate</code> e <code>hasStatus</code> (booleanos). A tabela lê esse metadado e decide quais colunas renderizar. Futuramente, outras pastas podem ser adicionadas sem mexer no componente.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 3h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UX-A-011 -->
+  <div class="finding finding-high">
+    <div class="finding-header">
+      <iconify-icon icon="solar:monitor-smartphone-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-high">Alto</span>
+          <span class="badge badge-gray">UX-A-011</span>
+          <span class="badge badge-gray">Responsividade</span>
+        </div>
+        <div class="finding-title">Modal info "Botão Atualizar" quebrado no mobile</div>
+        <div class="finding-source">Padrão sistêmico · ver também UX-A-008 e UX-C-012</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:460px">
+        <img class="screenshot-img" src="img_telas/28-modal-info-atualizar-mobile.png" alt="Modal info Atualizar quebrado mobile" style="max-height:580px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Mobile · layout estourado</div>
+          <div class="cap-text">Título "Botão Atualizar" aparece como "tão Atualizar" - cortado. O conteúdo transborda, a sidebar vaza por trás.</div>
+        </div>
+      </div>
+      <p>Clicar no botão <code>ⓘ</code> da página de Documentos abre um modal explicativo sobre a função "Atualizar". No desktop o comportamento é aceitável, mas no mobile o modal <strong>estoura o layout</strong>: título truncado, conteúdo cortado, sidebar de navegação aparecendo por trás dos elementos.</p>
+      <p><strong>Impacto:</strong> o componente desenhado para ajudar o usuário acaba confundindo ainda mais, principalmente no dispositivo em que ele mais usa o app.</p>
+      <div class="highlight" style="margin-top:14px">
+        <iconify-icon icon="solar:info-circle-bold-duotone"></iconify-icon>
+        <div style="font-size:13.5px">
+          <strong>Observação sistêmica:</strong> este é o <strong>terceiro modal info</strong> do app com o mesmo problema de responsividade (ver <code>UX-A-008</code> na Tela 01 e <code>UX-C-012</code> nesta mesma tela). O padrão sugere que todos podem ser instâncias de um <strong>componente base compartilhado</strong> que não foi projetado mobile-first. Se for o caso, corrigir a raiz resolve toda a família de modais de uma vez.
+        </div>
+      </div>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-A-011</div>
+      <p style="margin-bottom:10px"><strong>Investigar se os modais info do app compartilham o mesmo componente. Se sim, corrigir na raiz.</strong></p>
+      <p style="font-size:13px">O comportamento responsivo esperado do modal info: no mobile, ocupar a largura quase total do viewport (padding lateral de ~16px), permitir scroll vertical interno se o conteúdo for longo, impedir que a sidebar ou qualquer outro elemento vaze por trás (overlay com <code>position:fixed</code> cobrindo tudo), e respeitar safe-areas de notch.</p>
+      <p style="font-size:13px"><strong>Alternativa:</strong> substituir modais info simples por <strong>tooltips/popovers inline</strong> nos casos em que o texto é curto. Ou eliminar completamente quando a informação puder ser exibida sempre visível (como fizemos no <code>UX-M-009</code> com a legenda do calendário).</p>
+    </div>
+  </div>
+
+  <!-- UX-C-012 -->
+  <div class="finding finding-critical">
+    <div class="finding-header">
+      <iconify-icon icon="solar:layers-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-crit">Crítico</span>
+          <span class="badge badge-gray">UX-C-012</span>
+          <span class="badge badge-gray">Bug Z-Index</span>
+          <span class="badge badge-gray">Responsividade</span>
+        </div>
+        <div class="finding-title">Modal "Documentos da Empresa" renderiza atrás do menu lateral</div>
+        <div class="finding-source">Bug de camada de apresentação · z-index incorreto</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:540px">
+        <img class="screenshot-img" src="img_telas/29-modal-pasta-empresa-zindex.png" alt="Modal atrás do menu" style="max-height:620px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Bug evidente · menu lateral por cima do modal</div>
+          <div class="cap-text">Sua anotação deixa clara a severidade: "popup precisa estar no plano superior".</div>
+        </div>
+      </div>
+      <p>O modal informativo da pasta "Documentos da Empresa" apresenta <strong>dois problemas ao mesmo tempo</strong>:</p>
+      <p><strong>1. Bug crítico de z-index.</strong> O menu lateral de navegação do app aparece <strong>na frente</strong> do modal. Isso quebra a camada de apresentação da interface - o usuário vê elementos de navegação atravessando um modal que deveria estar em foco exclusivo. Qualquer modal, por definição, deve ficar acima de todos os outros elementos da UI até ser fechado.</p>
+      <p><strong>2. Responsividade mobile quebrada.</strong> Tal como o modal de <code>UX-A-011</code>, este também não se adapta bem a telas pequenas. Título comprimido, conteúdo cortado, botão "Ok" flutuando de forma desconexa.</p>
+      <p><strong>Impacto:</strong> além do desconforto visual, o bug de z-index compromete a <strong>credibilidade</strong> do produto. Quando o usuário vê a interface "furada", cria-se a impressão de um app mal construído, afetando a confiança num fluxo sensível (documentos fiscais da empresa).</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-C-012</div>
+      <p style="margin-bottom:10px"><strong>Corrigir z-index do modal para ficar acima do sidebar e aplicar regras de responsividade de UX-A-011.</strong></p>
+      <p style="font-size:13px">A regra é: o modal (e seu overlay) devem estar na camada mais alta da pilha visual. Se o app usa escala de z-index definida (ex.: 10, 100, 1000), o modal pertence ao topo; o sidebar deve estar em uma camada abaixo. Se não há escala documentada, é um bom momento para criar - evita bugs futuros do mesmo tipo.</p>
+      <p style="font-size:13px"><strong>Cheque também:</strong> overlay opaco/semitransparente cobrindo toda a tela (inclusive a área do sidebar), clique no overlay fecha o modal, foco é movido para dentro do modal ao abrir (acessibilidade).</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 2h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win crítico</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UX-A-013 -->
+  <div class="finding finding-high">
+    <div class="finding-header">
+      <iconify-icon icon="solar:shield-warning-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-high">Alto</span>
+          <span class="badge badge-gray">UX-A-013</span>
+          <span class="badge badge-gray">Mobile</span>
+          <span class="badge badge-gray">Status</span>
+        </div>
+        <div class="finding-title">Status das guias só aparece com scroll horizontal - usuário se perde</div>
+        <div class="finding-source">Nielsen · Visibilidade do estado do sistema</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="two-col" style="margin:18px 0 22px">
+        <div class="screenshot-card">
+          <img class="screenshot-img" src="img_telas/30-guias-lista-sem-status.png" alt="Primeira visão sem status" style="max-height:380px;object-fit:contain;background:var(--surface);padding:10px">
+          <div class="screenshot-cap">
+            <div class="cap-title">Primeira visão · sem status</div>
+            <div class="cap-text">"qual desses guias está pago e qual está vencido?" - impossível saber.</div>
+          </div>
+        </div>
+        <div class="screenshot-card">
+          <img class="screenshot-img" src="img_telas/31-guias-lista-scroll-status.png" alt="Status revelado após scroll" style="max-height:380px;object-fit:contain;background:var(--surface);padding:10px">
+          <div class="screenshot-cap">
+            <div class="cap-title">Após scroll horizontal</div>
+            <div class="cap-text">Só aí aparece "VENCIDO" em vermelho e "A PAGAR" em amarelo - tarde demais.</div>
+          </div>
+        </div>
+      </div>
+      <p>A página de guias (ex: pasta DARF) mostra uma tabela com Nome + Data de Vencimento. O campo <strong>Status</strong>, que é a informação mais importante para decisão, fica à direita e <strong>só aparece se o usuário rolar horizontalmente</strong>. No primeiro contato, pela largura de uma tela mobile, o usuário vê só os nomes e as datas - sem nenhuma pista sobre o que está pago, pendente ou vencido.</p>
+      <p><strong>Impacto:</strong> num fluxo crítico (pagamento de impostos), obrigar o usuário a scroll horizontal para descobrir o status é fricção alta. Há risco real do cliente não ver o scroll e se confundir ("achei que esse guia estava pago").</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-A-013</div>
+      <p style="margin-bottom:10px"><strong>Trazer o status para dentro da primeira dobra, sem depender de scroll horizontal.</strong></p>
+      <p style="font-size:13px"><strong>Opção A (mais rápida) - Chip de status inline:</strong> adicionar um chip colorido (verde/amarelo/vermelho, usando os tokens de <code>UX-A-004</code>) <strong>ao lado do nome</strong> da guia ou logo abaixo. Assim o status fica visível mesmo na tela estreita do mobile, sem mover outras colunas.</p>
+      <p style="font-size:13px"><strong>Opção B (mais robusta) - Transformar em cards empilhados no mobile:</strong> no breakpoint mobile, substituir a tabela por cards verticais - cada card mostra nome, data e status em blocos visíveis. Esse padrão é o padrão-ouro de listas no celular (ver Gmail, Notion, Linear). Tabelas são para desktop; cards são para mobile.</p>
+      <p style="font-size:13px"><strong>Sugestão:</strong> aplicar A como correção imediata (Sprint 2) e planejar B para uma onda posterior de mobile-first. Ambos aproveitam os tokens de cor do <code>UX-A-004</code>.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço M · Médio (A: 3-4h · B: 1 dia)</span>
+      </div>
+    </div>
+  </div>
+
+</article>
+
+
+<!-- ============================================================= -->
+<!-- TELA 03 · NOTÍCIAS                                            -->
+<!-- IDs: UX-C-014, UX-M-015                                        -->
+<!-- ============================================================= -->
+
+<article class="finding-group" id="tela-noticias" style="margin-top:72px;padding-top:56px;border-top:2px solid var(--border-2)">
+
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap">
+    <span class="badge badge-teal">Tela 03</span>
+    <h3 style="margin:0">Notícias</h3>
+    <span class="badge badge-gray"><iconify-icon icon="solar:letter-bold-duotone"></iconify-icon>&nbsp;Central de comunicados</span>
+  </div>
+  <p style="max-width:760px;margin-bottom:28px">
+    Canal usado pela contabilidade para enviar comunicados ao cliente. Dois pontos: um comportamento <strong>crítico</strong> de interação (a linha da notícia não é clicável - só o ícone de ação depois de scroll horizontal) e o modal de visualização, que funciona mas pode ser melhor trabalhado visualmente.
+  </p>
+
+  <!-- UX-C-014 -->
+  <div class="finding finding-critical">
+    <div class="finding-header">
+      <iconify-icon icon="solar:hand-pointing-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-crit">Crítico</span>
+          <span class="badge badge-gray">UX-C-014</span>
+          <span class="badge badge-gray">Affordance</span>
+        </div>
+        <div class="finding-title">Linha da notícia não é clicável - abrir depende de scroll lateral e clique no "olhinho"</div>
+        <div class="finding-source">Nielsen · User control and freedom + affordance do componente</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:420px">
+        <img class="screenshot-img" src="img_telas/32-noticias-lista-sem-clique.png" alt="Lista de notícias" style="max-height:560px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Fluxo atual · abrir notícia</div>
+          <div class="cap-text">Sua anotação ilustra o caminho: a linha não responde ao clique; é preciso rolar horizontalmente até aparecer o ícone do olhinho.</div>
+        </div>
+      </div>
+      <p>Na lista de notícias, o comportamento esperado por qualquer usuário é: <strong>clicar na linha abre a notícia</strong>. Mas no app atual, a linha inteira não reage ao clique. O único elemento interativo é o <strong>ícone de olhinho</strong> na coluna "Ações", que só é visível depois que o usuário rola a lista horizontalmente. O usuário precisa adivinhar duas coisas: (1) que existe uma coluna escondida à direita e (2) que o "olhinho" é o trigger de abertura.</p>
+      <p><strong>Impacto:</strong> é um caso clássico de interface que parece quebrada. Como a feature não tem affordance visível, o usuário pode concluir <em>"as notícias não abrem"</em> e abandonar a seção. Severidade crítica porque compromete o entendimento de que a funcionalidade existe - é pior do que estar realmente quebrada.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-C-014</div>
+      <p style="margin-bottom:10px"><strong>Tornar a linha inteira clicável e remover o ícone "olhinho" como trigger exclusivo.</strong></p>
+      <p style="font-size:13px"><strong>Comportamento esperado:</strong> clicar em qualquer ponto da linha abre a notícia. O cursor sobre a linha muda para <code>pointer</code>. Em mobile, o tap é largo - mínimo 44px de altura (Fitts).</p>
+      <p style="font-size:13px"><strong>Sobre o ícone "olhinho":</strong> pode ser mantido como confirmação visual da ação (redundância não atrapalha), ou removido - já que a linha inteira assume o papel. Em qualquer caso, a coluna "Ações" não é mais necessária ocupar espaço na tabela.</p>
+      <p style="font-size:13px"><strong>Acessibilidade:</strong> usar <code>role="button"</code> na linha se o elemento não for um link nativo, e permitir abrir com Enter/Space pelo teclado.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 2h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win crítico</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UX-M-015 -->
+  <div class="finding finding-medium">
+    <div class="finding-header">
+      <iconify-icon icon="solar:gallery-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-medium">Médio</span>
+          <span class="badge badge-gray">UX-M-015</span>
+          <span class="badge badge-gray">Polimento visual</span>
+        </div>
+        <div class="finding-title">Modal de visualização da notícia precisa de trabalho de hierarquia e respiração</div>
+        <div class="finding-source">Hierarquia visual · convenções de viewers de e-mail</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:440px">
+        <img class="screenshot-img" src="img_telas/33-noticias-modal-basico.png" alt="Modal de notícia atual" style="max-height:560px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Modal atual · básico</div>
+          <div class="cap-text">Estrutura funcional, mas tipografia uniforme e contêineres aninhados competem por atenção.</div>
+        </div>
+      </div>
+      <p>Ao abrir uma notícia, o modal mostra: "Prévia do E-mail" como rótulo geral, "Data de Recebimento" e "Enviado por" em duas colunas com tipografia idêntica, e um segundo contêiner embutido com o conteúdo em si - que traz logo, título-banner e corpo da notícia. O modal funciona, mas está <strong>visualmente plano</strong>: tudo usa praticamente o mesmo peso tipográfico, os metadados disputam espaço com o conteúdo principal, e anexos ficam apertados no rodapé.</p>
+      <p><strong>Impacto:</strong> a notícia em si deveria ser a estrela do modal - em vez disso, o leitor precisa processar rótulos e metadados antes de chegar ao que importa.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-M-015</div>
+      <p style="margin-bottom:10px"><strong>Reordenar a hierarquia do modal colocando o conteúdo da notícia em primeiro plano.</strong></p>
+      <p style="font-size:13px"><strong>Hierarquia sugerida de cima para baixo:</strong></p>
+      <ol style="font-size:13px;padding-left:20px;margin-top:6px">
+        <li style="margin-bottom:6px"><strong>Título da notícia</strong> em destaque (heading maior, peso bold)</li>
+        <li style="margin-bottom:6px"><strong>Metadados discretos</strong> logo abaixo do título - "Enviado por Sistema · 06/03/2026" em uma linha só, tipografia menor e cor mais clara</li>
+        <li style="margin-bottom:6px"><strong>Conteúdo da notícia</strong> - corpo principal, com boa respiração e line-height confortável para leitura</li>
+        <li><strong>Anexos</strong> ao final, em uma pequena seção com título "Anexos" e chips/cards dos arquivos</li>
+      </ol>
+      <p style="font-size:13px"><strong>O rótulo "Prévia do E-mail" pode ser removido</strong> - não agrega informação, já está implícito que o modal mostra a notícia. Logo-banner do cabeçalho da notícia pode continuar como está (parece ser parte do conteúdo enviado).</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço M · Médio (3-5h)</span>
+      </div>
+    </div>
+  </div>
+
+</article>
+
+
+<!-- ============================================================= -->
+<!-- TELA 04 · SEGURANÇA E CONFIGURAÇÕES                           -->
+<!-- IDs: UX-A-016, UX-A-017, UX-A-018                              -->
+<!-- ============================================================= -->
+
+<article class="finding-group" id="tela-seguranca" style="margin-top:72px;padding-top:56px;border-top:2px solid var(--border-2)">
+
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap">
+    <span class="badge badge-teal">Tela 04</span>
+    <h3 style="margin:0">Configurações · Segurança e Notificações</h3>
+    <span class="badge badge-gray"><iconify-icon icon="solar:shield-user-bold-duotone"></iconify-icon>&nbsp;Preferências do usuário</span>
+  </div>
+  <p style="max-width:760px;margin-bottom:28px">
+    Três ajustes na página de configurações: Redundância no fluxo de redefinição de senha, problema de hierarquia da ação de salvar e uma simplificação necessária nas preferências de notificação - onde o controle granular atual pode prejudicar o próprio usuário.
+  </p>
+
+  <!-- UX-A-016 -->
+  <div class="finding finding-high">
+    <div class="finding-header">
+      <iconify-icon icon="solar:password-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-high">Alto</span>
+          <span class="badge badge-gray">UX-A-016</span>
+          <span class="badge badge-gray">Fluxo redundante</span>
+        </div>
+        <div class="finding-title">Campo "Repetir senha atual" é redundante - remover</div>
+        <div class="finding-source">Convenção de produto · fluxos de redefinição de senha</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:620px">
+        <img class="screenshot-img" src="img_telas/35-senha-4-campos.png" alt="Quatro campos de senha" style="max-height:460px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Fluxo atual · 4 campos</div>
+          <div class="cap-text">Sua anotação é direta: "não faz sentido repetir senha atual".</div>
+        </div>
+      </div>
+      <p>Hoje o fluxo de redefinição de senha pede <strong>quatro campos</strong>: Senha atual + Repetir senha atual + Nova senha + Repetir nova senha. A senha atual é um campo de <strong>autenticação</strong> - pede-se uma vez para confirmar que é o dono da conta. Repetir não aumenta segurança; só aumenta fricção. O padrão universal (Google, Apple, bancos, qualquer produto sério) é:</p>
+      <ol style="font-size:14px;padding-left:20px;margin-top:8px">
+        <li>Senha atual <em>(1 campo, para autenticar)</em></li>
+        <li>Nova senha <em>(1 campo, para definir)</em></li>
+        <li>Confirmar nova senha <em>(1 campo, para evitar erro de digitação)</em></li>
+      </ol>
+      <p style="margin-top:10px"><strong>Impacto:</strong> o fluxo atual tem 33% mais fricção que o padrão do mercado. Em dispositivos móveis, onde digitar senha é mais trabalhoso, a diferença é ainda mais sentida. Usuários com gestores de senha passam por 4 operações de preenchimento em vez de 3.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-A-016</div>
+      <p style="margin-bottom:10px"><strong>Remover o campo "Repetir senha atual". Manter apenas os 3 campos padrão.</strong></p>
+      <p style="font-size:13px">Ao submeter, a validação da senha atual continua sendo feita no backend (1 único campo é suficiente). A validação de "nova == confirmar nova" é feita no frontend, como já é hoje.</p>
+      <p style="font-size:13px"><strong>Bônus:</strong> aproveitar para garantir que os atributos <code>autocomplete</code> estejam corretos nos campos - <code>current-password</code> no primeiro, <code>new-password</code> nos outros dois. Isso ajuda gestores de senha e navegadores a autopreencherem corretamente.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 1h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UX-A-017 -->
+  <div class="finding finding-high">
+    <div class="finding-header">
+      <iconify-icon icon="solar:sidebar-minimalistic-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-high">Alto</span>
+          <span class="badge badge-gray">UX-A-017</span>
+          <span class="badge badge-gray">Hierarquia de ação</span>
+        </div>
+        <div class="finding-title">Botão "Salvar" está fora do quadro de Segurança - parece um salvar global</div>
+        <div class="finding-source">Nielsen · Match between system and the real world + Gestalt de proximidade</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:620px">
+        <img class="screenshot-img" src="img_telas/36-botao-salvar-fora-quadro.png" alt="Botão salvar fora do quadro" style="max-height:620px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Hierarquia confusa</div>
+          <div class="cap-text">Botão "Salvar" está fora do quadro de Segurança - parece um salvar global</div>
+        </div>
+      </div>
+      <p>A página de Configurações tem múltiplas seções em cards (Segurança, Notificações, etc.). Hoje, o botão <strong>"Salvar"</strong> aparece fora desses cards, no rodapé da página - posicionado como se fosse um "salvar global" que afeta todas as preferências da tela de uma vez. Isso gera duas dúvidas no usuário:</p>
+      <ul>
+        <li><em>"Se eu só alterei Segurança, esse botão vai salvar também o que está na seção de Notificações?"</em></li>
+        <li><em>"Se eu sair da página sem clicar aqui, perco o que alterei em qualquer seção?"</em></li>
+      </ul>
+      <p><strong>Impacto:</strong> a hierarquia da ação de salvar não está clara. O princípio de Gestalt da proximidade sugere que o botão de uma ação pertence ao <strong>contexto da ação</strong> - não a um contêiner genérico distante.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-A-017</div>
+      <p style="margin-bottom:10px"><strong>Mover a ação de salvar para dentro de cada quadro/seção de configuração.</strong></p>
+      <p style="font-size:13px">Cada card tem seus próprios campos e seu próprio "Salvar" (e "Cancelar", se aplicável) dentro do próprio contêiner. Isso deixa explícito que a ação se refere ao escopo específico daquela seção - alterações em Segurança são salvas pelo botão de Segurança, alterações em Notificações pelo botão de Notificações, e assim por diante.</p>
+      <p style="font-size:13px"><strong>Estado dos botões:</strong> desabilitar o "Salvar" enquanto não há mudanças no card (dirty state = false). Habilita apenas quando o usuário modifica algo. Reduz cliques desnecessários.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 2h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UX-A-018 -->
+  <div class="finding finding-high">
+    <div class="finding-header">
+      <iconify-icon icon="solar:bell-bing-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-high">Alto</span>
+          <span class="badge badge-gray">UX-A-018</span>
+          <span class="badge badge-gray">Arquitetura de preferências</span>
+        </div>
+        <div class="finding-title">Controle granular de notificações prejudica o próprio usuário</div>
+        <div class="finding-source">Princípio do design paternalista positivo · proteger o usuário de escolhas que o prejudicam</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:480px">
+        <img class="screenshot-img" src="img_telas/37-notificacoes-granulares.png" alt="Notificações granulares" style="max-height:340px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Configuração atual · 4 checkboxes</div>
+          <div class="cap-text">O usuário pode desativar a notificação de vencimento de guia - e só quem perde é ele próprio.</div>
+        </div>
+      </div>
+      <p>O card de Notificações oferece <strong>quatro checkboxes</strong>, todos editáveis pelo cliente:</p>
+      <ol style="font-size:14px;padding-left:20px;margin-top:8px">
+        <li><strong>Vencimento de uma Guia</strong></li>
+        <li>Upload de um arquivo em uma pasta</li>
+        <li>Atualização de nome de um arquivo em uma pasta</li>
+        <li>Atualização de nome de uma pasta</li>
+      </ol>
+      <p style="margin-top:10px">A primeira opção é problemática: se o usuário desmarca "Vencimento de uma Guia", ele simplesmente <strong>para de ser avisado dos pagamentos que precisa fazer</strong>. A consequência direta é inadimplência. Não há ganho para o cliente em desligar esse alerta - só prejuízo. Em termos de produto, deixar esse controle exposto é o mesmo que oferecer ao usuário uma opção "esquecer meus impostos".</p>
+      <p>As outras três opções são de granularidade excessivamente fina. Atualização de nome de arquivo ou renomeação de pasta são eventos de pouco valor informacional - a maioria dos usuários não tem opinião sobre querer ou não receber esse tipo de alerta.</p>
+      <p><strong>Impacto:</strong> a seção de notificações, em vez de oferecer controle útil, oferece formas do usuário se prejudicar (caso 1) ou escolhas sem sentido (casos 2 a 4).</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-A-018</div>
+      <p style="margin-bottom:10px"><strong>Reestruturar a lista de notificações em duas categorias: obrigatórias (não-editáveis) e opcionais (editáveis).</strong></p>
+      <p style="font-size:13px"><strong>Obrigatórias (ficam sempre ativas, sem checkbox):</strong></p>
+      <ul style="font-size:13px;margin-top:6px">
+        <li>Vencimento de uma Guia - exibir em uma linha com ícone de lock ou com texto "sempre ativo"</li>
+        <li>Qualquer outra notificação crítica que proteja o usuário de consequências fiscais</li>
+      </ul>
+      <p style="font-size:13px;margin-top:10px"><strong>Opcionais (checkbox, valor default = ativado):</strong></p>
+      <ul style="font-size:13px;margin-top:6px">
+        <li>Nova notícia publicada</li>
+        <li>Resumo semanal por e-mail</li>
+        <li>Outras notificações "nice-to-have" que a contabilidade queira oferecer</li>
+      </ul>
+      <p style="font-size:13px;margin-top:10px"><strong>Remover:</strong> Upload de arquivo, atualização de nome - granularidade não pertinente. Se esses alertas existirem de fato, devem ser automáticos, sem controle do usuário.</p>
+      <p style="font-size:13px"><strong>Micro-copy da seção:</strong> usar uma frase curta explicando: <em>"Controle quais e-mails/avisos você quer receber. Alertas críticos de prazos fiscais ficam sempre ativos para proteger sua empresa."</em></p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 2h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win</span>
+      </div>
+    </div>
+  </div>
+
+</article>
+
+
+<!-- ============================================================= -->
+<!-- TELA 05 · AJUDA E SUPORTE                                     -->
+<!-- IDs: UX-M-019                                                   -->
+<!-- ============================================================= -->
+
+<article class="finding-group" id="tela-ajuda-suporte" style="margin-top:72px;padding-top:56px;border-top:2px solid var(--border-2)">
+
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap">
+    <span class="badge badge-teal">Tela 05</span>
+    <h3 style="margin:0">Ajuda e Suporte</h3>
+    <span class="badge badge-gray"><iconify-icon icon="solar:headphones-round-sound-bold-duotone"></iconify-icon>&nbsp;Canais de atendimento</span>
+  </div>
+  <p style="max-width:760px;margin-bottom:28px">
+    Página com os canais de contato com a contabilidade (WhatsApp, E-mail, Telefone, Reunião de Vídeo, Ouvidoria) e um link para o Blog. Hoje no mobile a página fica em uma única coluna de cards, subaproveitando o espaço e criando uma lista longa desnecessariamente.
+  </p>
+
+  <!-- UX-M-019 -->
+  <div class="finding finding-medium">
+    <div class="finding-header">
+      <iconify-icon icon="solar:widget-4-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-medium">Médio</span>
+          <span class="badge badge-gray">UX-M-019</span>
+          <span class="badge badge-gray">Responsividade</span>
+          <span class="badge badge-gray">Densidade visual</span>
+        </div>
+        <div class="finding-title">Mobile em 1 coluna subaproveita espaço - passar para grid 2 colunas</div>
+        <div class="finding-source">Densidade visual · convenções de mobile-first</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="two-col" style="margin:18px 0 22px">
+        <div class="screenshot-card">
+          <img class="screenshot-img" src="img_telas/38-ajuda-mobile-1-coluna.png" alt="Ajuda mobile 1 coluna" style="max-height:620px;object-fit:contain;background:var(--surface);padding:10px">
+          <div class="screenshot-cap">
+            <div class="cap-title">Atual · 1 coluna</div>
+            <div class="cap-text">Cinco cards empilhados em lista única - scrollable mas pouco econômico.</div>
+          </div>
+        </div>
+        <div class="screenshot-card">
+          <img class="screenshot-img" src="img_telas/39-ajuda-proposta-grid-2col.png" alt="Proposta grid 2 colunas" style="max-height:620px;object-fit:contain;background:var(--surface);padding:10px">
+          <div class="screenshot-cap">
+            <div class="cap-title">Proposta · grid 2x2 + 1</div>
+            <div class="cap-text">Mesmos cards, mais organizados, primeira dobra mostra mais opções.</div>
+          </div>
+        </div>
+      </div>
+      <p>Os cinco canais de atendimento são cards pequenos, com ícone e label - exatamente o formato ideal para grid. Hoje no mobile eles vêm empilhados em uma única coluna, o que alonga desnecessariamente a página e obriga o usuário a rolar para ver todos. A sua proposta é reorganizar em <strong>grid de 2 colunas</strong> - 4 cards em cima (2×2) e o quinto isolado ou também em linha.</p>
+      <p><strong>Impacto:</strong> a primeira dobra passa a mostrar mais opções de atendimento. O layout fica mais equilibrado visualmente. O padrão de grid responsivo é o esperado para cards desse tipo em produtos modernos.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-M-019</div>
+      <p style="margin-bottom:10px"><strong>Aplicar grid responsivo de 2 colunas no breakpoint mobile.</strong></p>
+      <p style="font-size:13px">Implementar com CSS Grid ou Flexbox: no desktop, pode ser 3 ou 5 colunas (todos em linha); no mobile (≤ 768px), 2 colunas; em viewports muito estreitos (≤ 360px), pode voltar a 1 coluna se necessário.</p>
+      <p style="font-size:13px"><strong>Você notou algo importante no DevTools:</strong> já existe uma media query (max-width: 768px) aplicando <code>width: 70px; min-width: 110px</code> nos cards - mas é justamente isso que está impedindo o grid fluir. O ideal é deixar os cards com largura flexível (<code>flex: 1</code> ou <code>grid-column</code> definido) e deixar o container com <code>grid-template-columns: repeat(2, 1fr)</code>.</p>
+      <p style="font-size:13px"><strong>Cards:</strong> altura mínima consistente (~120px), centralização do ícone e label, feedback de toque visível (hover/active).</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço S · Baixo (≤ 2h)</span>
+        <span class="badge badge-good"><iconify-icon icon="solar:bolt-bold-duotone"></iconify-icon>&nbsp;Quick win visual</span>
+      </div>
+    </div>
+  </div>
+
+</article>
+
+
+<!-- ============================================================= -->
+<!-- TELA 06 · NOTIFICAÇÕES                                        -->
+<!-- IDs: UX-C-020                                                   -->
+<!-- ============================================================= -->
+
+<article class="finding-group" id="tela-notificacoes" style="margin-top:72px;padding-top:56px;border-top:2px solid var(--border-2)">
+
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap">
+    <span class="badge badge-teal">Tela 06</span>
+    <h3 style="margin:0">Central de Notificações</h3>
+    <span class="badge badge-gray"><iconify-icon icon="solar:bell-bold-duotone"></iconify-icon>&nbsp;Painel do sino</span>
+  </div>
+  <p style="max-width:760px;margin-bottom:28px">
+    Painel acionado pelo ícone de sino no canto superior. Exibe uma lista de eventos recentes - arquivos adicionados, atualizações de pasta e similares. O componente hoje é <strong>display-only</strong>: apenas mostra a lista sem permitir qualquer interação. Um centro de notificações sem interação contraria a expectativa universal do padrão.
+  </p>
+
+  <!-- UX-C-020 -->
+  <div class="finding finding-critical">
+    <div class="finding-header">
+      <iconify-icon icon="solar:bell-bold-duotone" class="finding-icon"></iconify-icon>
+      <div style="flex:1">
+        <div class="finding-meta">
+          <span class="badge badge-crit">Crítico</span>
+          <span class="badge badge-gray">UX-C-020</span>
+          <span class="badge badge-gray">Feature incompleta</span>
+        </div>
+        <div class="finding-title">Notificações não marcam como lidas, não somem e não direcionam para o objeto</div>
+        <div class="finding-source">Padrão universal de notification centers · Nielsen: User control and freedom</div>
+      </div>
+    </div>
+    <div class="finding-body">
+      <div class="screenshot-card" style="margin:18px 0 22px;max-width:480px">
+        <img class="screenshot-img" src="img_telas/40-central-notif-sem-interacao.png" alt="Central de notificações" style="max-height:560px;object-fit:contain;background:var(--surface);padding:12px">
+        <div class="screenshot-cap">
+          <div class="cap-title">Central atual · sem interação</div>
+          <div class="cap-text">Cada item tem uma bolinha vermelha (indicador de não-lido) que não responde a cliques. A lista não leva a lugar algum.</div>
+        </div>
+      </div>
+      <p>O sino no cabeçalho do app mostra um contador vermelho (hoje marcando "7"). Clicar abre o painel com a lista de notificações - <em>"O arquivo X foi adicionado à pasta Y"</em>, por exemplo. Cada item tem um pontinho vermelho indicando que é não-lido. O problema é que o componente para por aí:</p>
+      <ul>
+        <li><strong>As bolinhas vermelhas não somem</strong> ao clicar numa notificação</li>
+        <li><strong>Notificações não ficam marcadas como lidas</strong> - o contador no sino continua em 7 indefinidamente</li>
+        <li><strong>Clicar numa notificação não faz nada</strong> - não direciona para o arquivo/pasta mencionado</li>
+      </ul>
+      <p>O padrão universal de notification centers (Gmail, WhatsApp, sistema operacional, qualquer SaaS moderno) garante três comportamentos mínimos: cada item é clicável, cada clique marca como lido (apaga o dot), e cada clique leva o usuário ao objeto referenciado.</p>
+      <p><strong>Impacto:</strong> o contador "7" vira ruído visual permanente. O usuário aprende a ignorá-lo - e aí perde o valor do próprio canal de notificação. É um caso claro de feature aparentemente implementada, mas funcionalmente incompleta.</p>
+    </div>
+    <div class="fix-box">
+      <div class="fix-label"><iconify-icon icon="solar:code-bold-duotone"></iconify-icon>Recomendação para o dev · ref. UX-C-020</div>
+      <p style="margin-bottom:10px"><strong>Implementar os três comportamentos mínimos de um centro de notificações.</strong></p>
+      <p style="font-size:13px"><strong>1. Mark-as-read ao clicar.</strong> Quando o usuário clica numa notificação, ela é marcada como lida: a bolinha vermelha some e o contador no sino decrementa. Persistir o estado no backend.</p>
+      <p style="font-size:13px"><strong>2. Navegação para o objeto.</strong> Cada notificação tem um objeto referenciado (arquivo, pasta, guia). Clicar deve navegar para esse objeto - ex.: "Arquivo CARTÃO CNPJ.pdf adicionado à pasta Documentos da Empresa" → clique abre a pasta ou o preview do arquivo.</p>
+      <p style="font-size:13px"><strong>3. "Marcar todas como lidas".</strong> Botão secundário no topo do painel para zerar o contador de uma vez - padrão esperado quando o usuário já sabe o que aconteceu e só quer limpar.</p>
+      <p style="font-size:13px"><strong>Bônus futuro (fora do escopo mínimo):</strong> agrupamento por data ("Hoje", "Ontem", "Esta semana"), filtros por tipo de notificação, arquivamento/deleção de itens antigos.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <span class="badge badge-teal"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon>&nbsp;Esforço M · Médio (1-2 dias)</span>
+      </div>
+    </div>
+  </div>
+
+</article>
+
+
+
+</section>
+
+<hr class="divider">
+
+<!-- AJUSTES CONSOLIDADOS -->
+<section class="section page-break" id="ajustes">
+  <div class="section-label">04 · Consolidated fixes</div>
+  <h2 class="section-title">Ajustes consolidados</h2>
+  <p class="section-desc">Tabela mestre com todos os ajustes identificados, ordenados por severidade e com estimativa de esforço de implementação. Serve como checklist operacional para o time de desenvolvimento.</p>
+
+  <div class="table-wrap"><table class="ptable">
+    <thead>
+      <tr>
+        <th style="width:88px">ID</th>
+        <th>Ajuste</th>
+        <th style="width:120px">Tela</th>
+        <th style="width:110px">Severidade</th>
+        <th style="width:90px">Esforço</th>
+        <th style="width:100px">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- INJECTION:AJUSTES - Tela 01 · Calendário de Pagamentos -->
+      <tr>
+        <td class="id-cell">UX-C-005</td>
+        <td class="issue">Bug: "Pago" e "Marcar como não pago" com ação invertida em múltiplos guias</td>
+        <td>Calendário · Painel direito</td>
+        <td><span class="badge badge-crit">Crítico</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-C-002</td>
+        <td class="issue">Atualização do painel direito é imperceptível ao trocar de guia</td>
+        <td>Calendário · Modal</td>
+        <td><span class="badge badge-crit">Crítico</span></td>
+        <td><span class="badge badge-medium">M</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-A-001</td>
+        <td class="issue">Guias ocultos por overflow na célula do dia (sem indicador de "+N")</td>
+        <td>Calendário · Célula do dia</td>
+        <td><span class="badge badge-high">Alto</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-A-004</td>
+        <td class="issue">Substituir azul de "pendente" por amarelo (atenção) - manter verde/vermelho atuais</td>
+        <td>Calendário · Cards de guia</td>
+        <td><span class="badge badge-high">Alto</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-M-003</td>
+        <td class="issue">Drawer lateral em substituição ao modal (resolve UX-A-001 e UX-C-002)</td>
+        <td>Calendário · Estrutura</td>
+        <td><span class="badge badge-medium">Estrutural</span></td>
+        <td><span class="badge badge-high">L</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-A-008</td>
+        <td class="issue">Modal "Legenda": copy confuso + layout totalmente quebrado no mobile</td>
+        <td>Calendário · Modal ⓘ</td>
+        <td><span class="badge badge-high">Alto</span></td>
+        <td><span class="badge badge-good">Absorvido</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-A-006</td>
+        <td class="issue">Mobile: nomes de guia lotam a célula pequena - overflow severo</td>
+        <td>Calendário · Mobile</td>
+        <td><span class="badge badge-high">Alto</span></td>
+        <td><span class="badge badge-good">Absorvido</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-M-009</td>
+        <td class="issue">Substituir modal de legenda por faixa inline compacta abaixo do calendário</td>
+        <td>Calendário · Legenda</td>
+        <td><span class="badge badge-medium">Estrutural</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-M-007</td>
+        <td class="issue">Mobile: badge contador + seção "Próximos vencimentos" + drawer responsivo</td>
+        <td>Calendário · Mobile</td>
+        <td><span class="badge badge-medium">Estrutural</span></td>
+        <td><span class="badge badge-high">L</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-C-012</td>
+        <td class="issue">Modal "Documentos da Empresa": bug crítico de z-index (atrás do menu) + mobile quebrado</td>
+        <td>Documentos · Modal ⓘ</td>
+        <td><span class="badge badge-crit">Crítico</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-C-014</td>
+        <td class="issue">Notícias: linha da notícia não é clicável - só o "olhinho" após scroll</td>
+        <td>Notícias · Lista</td>
+        <td><span class="badge badge-crit">Crítico</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-C-020</td>
+        <td class="issue">Central de notificações sem interação: não marca como lido, não direciona</td>
+        <td>Notificações · Sino</td>
+        <td><span class="badge badge-crit">Crítico</span></td>
+        <td><span class="badge badge-medium">M</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-A-011</td>
+        <td class="issue">Modal info "Botão Atualizar" quebrado no mobile (padrão sistêmico)</td>
+        <td>Documentos · Modal ⓘ</td>
+        <td><span class="badge badge-high">Alto</span></td>
+        <td><span class="badge badge-good">Absorvido</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-A-013</td>
+        <td class="issue">Guias sem status visível - usuário precisa scroll horizontal para descobrir</td>
+        <td>Documentos · Guias</td>
+        <td><span class="badge badge-high">Alto</span></td>
+        <td><span class="badge badge-medium">M</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-A-016</td>
+        <td class="issue">Campo "Repetir senha atual" redundante - remover para voltar ao padrão de 3 campos</td>
+        <td>Segurança · Senha</td>
+        <td><span class="badge badge-high">Alto</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-A-017</td>
+        <td class="issue">Botão "Salvar" fora do quadro - mover para dentro de cada seção</td>
+        <td>Segurança · Layout</td>
+        <td><span class="badge badge-high">Alto</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-A-018</td>
+        <td class="issue">Notificações granulares prejudicam usuário - separar obrigatórias das opcionais</td>
+        <td>Configurações · Notificações</td>
+        <td><span class="badge badge-high">Alto</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-M-010</td>
+        <td class="issue">Documentos: colunas condicionais por tipo (remover "Data/Status" em documentos estáticos)</td>
+        <td>Documentos · Tabela</td>
+        <td><span class="badge badge-medium">Médio</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-M-015</td>
+        <td class="issue">Modal de visualização de notícia: reorganizar hierarquia tipográfica</td>
+        <td>Notícias · Modal</td>
+        <td><span class="badge badge-medium">Médio</span></td>
+        <td><span class="badge badge-medium">M</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+      <tr>
+        <td class="id-cell">UX-M-019</td>
+        <td class="issue">Ajuda e Suporte: grid 2 colunas no mobile (atualmente em 1 coluna)</td>
+        <td>Ajuda · Mobile</td>
+        <td><span class="badge badge-medium">Médio</span></td>
+        <td><span class="badge badge-good">S</span></td>
+        <td><span class="badge badge-high">Aberto</span></td>
+      </tr>
+    </tbody>
+  </table></div>
+</section>
+
+<hr class="divider">
+
+<!-- ROADMAP -->
+<section class="section page-break" id="roadmap">
+  <div class="section-label">05 · Implementation roadmap</div>
+  <h2 class="section-title">Roadmap para o dev</h2>
+  <p class="section-desc">Sugestão de ordenação em quatro sprints, priorizando quick-wins e ajustes críticos antes de refinamentos. Cada sprint contém IDs específicos do relatório para execução direta.</p>
+
+  <div class="roadmap-grid">
+    <div class="roadmap-card s1">
+      <div class="roadmap-sprint">Sprint 1 · Quick wins</div>
+      <div class="roadmap-title">Fricção imediata</div>
+      <ul class="roadmap-items">
+        <li><iconify-icon icon="solar:bug-bold-duotone"></iconify-icon> <strong>UX-C-005</strong> · Bug status invertido em múltiplos guias</li>
+        <li><iconify-icon icon="solar:layers-bold-duotone"></iconify-icon> <strong>UX-C-012</strong> · Z-index do modal "Documentos da Empresa"</li>
+        <li><iconify-icon icon="solar:hand-pointing-bold-duotone"></iconify-icon> <strong>UX-C-014</strong> · Linha da notícia clicável</li>
+        <li><iconify-icon icon="solar:palette-bold-duotone"></iconify-icon> <strong>UX-A-004</strong> · Azul de pendente → amarelo</li>
+        <li><iconify-icon icon="solar:eye-bold-duotone"></iconify-icon> <strong>UX-A-001</strong> · Chip "+N guias" na célula</li>
+        <li><iconify-icon icon="solar:password-bold-duotone"></iconify-icon> <strong>UX-A-016</strong> · Remover "Repetir senha atual"</li>
+        <li><iconify-icon icon="solar:sidebar-minimalistic-bold-duotone"></iconify-icon> <strong>UX-A-017</strong> · Salvar dentro do quadro</li>
+        <li><iconify-icon icon="solar:bell-bing-bold-duotone"></iconify-icon> <strong>UX-A-018</strong> · Simplificar notificações granulares</li>
+        <li><iconify-icon icon="solar:layers-minimalistic-bold-duotone"></iconify-icon> <strong>UX-M-009</strong> · Legenda inline do calendário</li>
+        <li><iconify-icon icon="solar:filter-bold-duotone"></iconify-icon> <strong>UX-M-010</strong> · Colunas condicionais em Documentos</li>
+        <li><iconify-icon icon="solar:widget-4-bold-duotone"></iconify-icon> <strong>UX-M-019</strong> · Ajuda: grid 2 colunas mobile</li>
+      </ul>
+      <div class="roadmap-squads">
+        <span class="squad-pill">dev · frontend</span>
+        <span class="squad-pill">QA</span>
+      </div>
+    </div>
+    <div class="roadmap-card s2">
+      <div class="roadmap-sprint">Sprint 2 · UX essencial</div>
+      <div class="roadmap-title">Clareza operacional</div>
+      <ul class="roadmap-items">
+        <li><iconify-icon icon="solar:side-arrow-right-bold-duotone"></iconify-icon> <strong>UX-M-003</strong> · Drawer lateral (calendário)</li>
+        <li><iconify-icon icon="solar:shield-check-bold-duotone"></iconify-icon> <strong>UX-C-002</strong> · Absorvido pelo drawer</li>
+        <li><iconify-icon icon="solar:chat-square-call-bold-duotone"></iconify-icon> <strong>UX-A-008</strong> · Absorvido pela legenda inline</li>
+        <li><iconify-icon icon="solar:shield-warning-bold-duotone"></iconify-icon> <strong>UX-A-013</strong> · Chip de status em guias de impostos</li>
+        <li><iconify-icon icon="solar:bell-bold-duotone"></iconify-icon> <strong>UX-C-020</strong> · Central de notificações funcional</li>
+      </ul>
+      <div class="roadmap-squads">
+        <span class="squad-pill">dev · frontend</span>
+        <span class="squad-pill">design</span>
+      </div>
+    </div>
+    <div class="roadmap-card s3">
+      <div class="roadmap-sprint">Sprint 3 · Mobile e responsividade</div>
+      <div class="roadmap-title">Experiência no celular</div>
+      <ul class="roadmap-items">
+        <li><iconify-icon icon="solar:smartphone-bold-duotone"></iconify-icon> <strong>UX-M-007</strong> · Badge contador + "Próximos vencimentos"</li>
+        <li><iconify-icon icon="solar:shield-check-bold-duotone"></iconify-icon> <strong>UX-A-006</strong> · Absorvido pela estrutura mobile</li>
+        <li><iconify-icon icon="solar:monitor-smartphone-bold-duotone"></iconify-icon> <strong>UX-A-011</strong> · Modal info "Atualizar" responsivo</li>
+        <li><iconify-icon icon="solar:widget-bold-duotone"></iconify-icon> Padronização do componente modal info (raiz)</li>
+      </ul>
+      <div class="roadmap-squads">
+        <span class="squad-pill">dev · mobile</span>
+        <span class="squad-pill">design</span>
+      </div>
+    </div>
+    <div class="roadmap-card s4">
+      <div class="roadmap-sprint">Sprint 4 · Refinos</div>
+      <div class="roadmap-title">Polimento e evolução</div>
+      <ul class="roadmap-items">
+        <li><iconify-icon icon="solar:gallery-bold-duotone"></iconify-icon> <strong>UX-M-015</strong> · Polir modal de visualização de notícia</li>
+        <li><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon> Buffer para próximas telas</li>
+      </ul>
+      <div class="roadmap-squads">
+        <span class="squad-pill">dev · design system</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- APÊNDICE TÉCNICO -->
+<section class="section page-break" id="apendice">
+  <div class="section-label">06 · Technical appendix</div>
+  <h2 class="section-title">Apêndice técnico</h2>
+  <p class="section-desc">Referências rápidas para o dev - tokens de design sugeridos, padrões de componentes e snippets de código reutilizáveis. Consulta opcional; os blocos da seção 03 já indicam o que usar em cada contexto.</p>
+
+  <h3 class="mt-32">Tokens de referência</h3>
+  <div class="chips">
+    <span class="chip"><iconify-icon icon="solar:palette-bold-duotone"></iconify-icon> <strong>#4EBBB6</strong> teal primário</span>
+    <span class="chip"><iconify-icon icon="solar:palette-bold-duotone"></iconify-icon> <strong>#424242</strong> texto principal</span>
+    <span class="chip"><iconify-icon icon="solar:palette-bold-duotone"></iconify-icon> <strong>#06393B</strong> teal escuro</span>
+    <span class="chip"><iconify-icon icon="solar:ruler-bold-duotone"></iconify-icon> radius <strong>16px</strong></span>
+    <span class="chip"><iconify-icon icon="solar:text-bold-duotone"></iconify-icon> <strong>Outfit</strong> body</span>
+    <span class="chip"><iconify-icon icon="solar:text-bold-duotone"></iconify-icon> <strong>Roboto Slab</strong> display</span>
+  </div>
+
+  <h3 class="mt-32">Padrões de componentes recomendados</h3>
+  <div class="two-col">
+    <div class="grey-card">
+      <h4><iconify-icon icon="solar:button-circle-bold-duotone" style="color:var(--teal)"></iconify-icon> Botões</h4>
+      <ul>
+        <li>Altura mínima 44px (Fitts · mobile)</li>
+        <li>Padding horizontal 20-24px</li>
+        <li>Estado hover, focus e disabled explícitos</li>
+        <li>Ícone à esquerda do label quando existir</li>
+      </ul>
+    </div>
+    <div class="grey-card">
+      <h4><iconify-icon icon="solar:forms-bold-duotone" style="color:var(--teal)"></iconify-icon> Inputs</h4>
+      <ul>
+        <li>Label sempre visível (não usar só placeholder)</li>
+        <li>Mensagem de erro abaixo, em vermelho</li>
+        <li>Autocomplete configurado para credenciais</li>
+        <li>Envelopar em <code>&lt;form&gt;</code> válido</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- INJECTION:APENDICE - add more recurring patterns as they emerge across blocks -->
+</section>
+
+<hr class="divider">
+
+<!-- FOOTER -->
+<footer class="gl-1">
+  <div class="footer-left">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjcxLjk0IiBoZWlnaHQ9IjU1LjY4MiIgdmlld0JveD0iMCAwIDI3MS45NCA1NS42ODIiPg0KICA8ZGVmcz4NCiAgICA8Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aCI+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb18xMSIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDExIiB3aWR0aD0iMzcuODg1IiBoZWlnaHQ9IjEwLjQ1OSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgIDwvY2xpcFBhdGg+DQogICAgPGNsaXBQYXRoIGlkPSJjbGlwLXBhdGgtMiI+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb18xOCIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDE4IiB3aWR0aD0iMTAuNjI1IiBoZWlnaHQ9IjEwLjYyNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgIDwvY2xpcFBhdGg+DQogIDwvZGVmcz4NCiAgPGcgaWQ9IkdydXBvXzQ0IiBkYXRhLW5hbWU9IkdydXBvIDQ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzczIDIwNzgpIj4NCiAgICA8ZyBpZD0iR3J1cG9fMTciIGRhdGEtbmFtZT0iR3J1cG8gMTciIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NzE4LjA4MyAtMjA3MC4yNSkiPg0KICAgICAgPGcgaWQ9IkdydXBvXzE1IiBkYXRhLW5hbWU9IkdydXBvIDE1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIj4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjIxIiBkYXRhLW5hbWU9IkNhbWluaG8gMjIxIiBkPSJNMjA4LjI1NSwzNC44ODdhMTAuNzUxLDEwLjc1MSwwLDAsMSw0LjExMi00LjExMiwxMS42NjgsMTEuNjY4LDAsMCwxLDUuODQ1LTEuNDczLDExLjUsMTEuNSwwLDAsMSw2LjYzOCwxLjk0MywxMC4xNjIsMTAuMTYyLDAsMCwxLDMuOTgzLDUuMzc1aC01LjIxM2E1LjQsNS40LDAsMCwwLTIuMTg2LTIuNDI5LDYuNDE3LDYuNDE3LDAsMCwwLTMuMjU0LS44MSw2LjY5Miw2LjY5MiwwLDAsMC0zLjUxMy45MjMsNi4yOTIsNi4yOTIsMCwwLDAtMi40LDIuNjA3LDkuNDgxLDkuNDgxLDAsMCwwLDAsNy44ODUsNi4yNjksNi4yNjksMCwwLDAsMi40LDIuNjIzLDYuNjk0LDYuNjk0LDAsMCwwLDMuNTEzLjkyMyw2LjMxNCw2LjMxNCwwLDAsMCwzLjI1NC0uODI2LDUuNSw1LjUsMCwwLDAsMi4xODYtMi40NDVoNS4yMTNhMTAuMSwxMC4xLDAsMCwxLTMuOTY3LDUuMzkxLDExLjU0NiwxMS41NDYsMCwwLDEtNi42NTQsMS45MjcsMTEuNjYzLDExLjY2MywwLDAsMS01Ljg0NS0xLjQ3MywxMC43NzksMTAuNzc5LDAsMCwxLTQuMTEyLTQuMSwxMi41NywxMi41NywwLDAsMSwwLTExLjkzMiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIwNi43NDkgLTI5LjI2OCkiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjIyIiBkYXRhLW5hbWU9IkNhbWluaG8gMjIyIiBkPSJNMzAxLjUwNiw1MC44NDFhMTEuMTE5LDExLjExOSwwLDAsMS00LjIwOS00LjEyOSwxMi4yLDEyLjIsMCwwLDEsMC0xMS45MTYsMTEuMTIzLDExLjEyMywwLDAsMSw0LjIwOS00LjEyOSwxMi4xNzksMTIuMTc5LDAsMCwxLDExLjY3MywwLDExLjA0LDExLjA0LDAsMCwxLDQuMTc3LDQuMTI5LDEyLjMwOSwxMi4zMDksMCwwLDEsMCwxMS45MTYsMTEsMTEsMCwwLDEtNC4xOTMsNC4xMjksMTIuMTQ5LDEyLjE0OSwwLDAsMS0xMS42NTcsMG05LjQyMy0zLjQ4MWE2LjMyNCw2LjMyNCwwLDAsMCwyLjQyOS0yLjYzOSw4LjY2LDguNjYsMCwwLDAsLjg3NC0zLjk4Myw4LjU2LDguNTYsMCwwLDAtLjg3NC0zLjk2Nyw2LjI0LDYuMjQsMCwwLDAtMi40MjktMi42MDcsNyw3LDAsMCwwLTMuNTk0LS45MDcsNy4wOSw3LjA5LDAsMCwwLTMuNjEuOTA3LDYuMjA2LDYuMjA2LDAsMCwwLTIuNDQ1LDIuNjA3LDguNTYxLDguNTYxLDAsMCwwLS44NzQsMy45NjcsOC42Niw4LjY2LDAsMCwwLC44NzQsMy45ODMsNi4yODksNi4yODksMCwwLDAsMi40NDUsMi42MzksNi45OTEsNi45OTEsMCwwLDAsMy42MS45MjMsNi45MDYsNi45MDYsMCwwLDAsMy41OTQtLjkyMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI3Mi4xMDMgLTI5LjE3OCkiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjIzIiBkYXRhLW5hbWU9IkNhbWluaG8gMjIzIiBkPSJNNDEzLjk1Nyw1Mi45MWgtNC41MzNMMzk5LjE1OSwzNy40VjUyLjkxaC00LjUzM1YzMC4yNzZoNC41MzNsMTAuMjY1LDE1LjU0MlYzMC4yNzZoNC41MzNaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzQ0LjcyMSAtMjkuOTg0KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMjQiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMjQiIGQ9Ik00ODUuNjkzLDMwLjR2My42NTloLTQuMzUyVjUzaC00LjUzM1YzNC4wNTdoLTQuMDMxVjMwLjRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNDAyLjExMyAtMzAuMDc0KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMjUiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMjUiIGQ9Ik01MzIuMzgxLDQ1Ljk2NWgtNy4xMzlsLTIuNCw2Ljk0NWgtNC43Nmw4LjEyOC0yMi42MzRoNS4yNzhsOC4xMjgsMjIuNjM0aC00Ljc5MlptLS44ODgtMy42LTIuNjU2LTYuNDcyLTIuNjU2LDYuNDcyWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQzNS4zODcgLTI5Ljk4NCkiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjI2IiBkYXRhLW5hbWU9IkNhbWluaG8gMjI2IiBkPSJNNjIzLjMxNCw0My4zMTdhNS44NjUsNS44NjUsMCwwLDEsMS4xNDEsMy41NjIsNi4wOCw2LjA4LDAsMCwxLS44MjUsMy4xODksNS42MjYsNS42MjYsMCwwLDEtMi4zODYsMi4xNTMsOC4yLDguMiwwLDAsMS0zLjY5Mi43NzdoLTkuMDM0VjMwLjRoOC42NDRhOC40LDguNCwwLDAsMSwzLjY3Ny43NDUsNS4zNTIsNS4zNTIsMCwwLDEsMi4zNDEsMi4wNzIsNS43NSw1Ljc1LDAsMCwxLC44LDMuMDExLDUuNDI4LDUuNDI4LDAsMCwxLS45NzUsMy4zLDUuMjE3LDUuMjE3LDAsMCwxLTIuNiwxLjg3OCw0LjY2OCw0LjY2OCwwLDAsMSwyLjkxMSwxLjkxMW0tMTAuNTk1LTMuNTk0aDMuODQyYTMuMzQxLDMuMzQxLDAsMCwwLDIuMzExLS43MjksMi42NjMsMi42NjMsMCwwLDAsLjgxLTIuMDg4LDIuNzE2LDIuNzE2LDAsMCwwLS44MS0yLjEsMy4zLDMuMywwLDAsMC0yLjMxMS0uNzQ1aC0zLjg0MlptNi44NDMsOC44MDhhMi43MTksMi43MTksMCwwLDAsLjkyMy0yLjIsMi44MzUsMi44MzUsMCwwLDAtLjk3MS0yLjI4MywzLjkxNiwzLjkxNiwwLDAsMC0yLjYyMy0uODI2aC00LjQ2OHY2LjA4OGg0LjU2NmEzLjg4LDMuODgsMCwwLDAsMi41NzQtLjc3NyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTUwMS43OTcgLTMwLjA3MykiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fNSIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDUiIHdpZHRoPSI0LjUzMyIgaGVpZ2h0PSIyMi42MDEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyNC4wMjEgMC4zMjQpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIyNyIgZGF0YS1uYW1lPSJDYW1pbmhvIDIyNyIgZD0iTTcxMC44MzEsNDkuNDA1aDcuNDQ4VjUzSDcwNi4zVjMwLjRoNC41MzNaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTczLjYwNSAtMzAuMDc0KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPC9nPg0KICAgICAgPGcgaWQ9IkdydXBvXzE2IiBkYXRhLW5hbWU9IkdydXBvIDE2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDYuNTk5IDAuMDY1KSI+DQogICAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIyOCIgZGF0YS1uYW1lPSJDYW1pbmhvIDIyOCIgZD0iTTc2NS4xOTMsMzIuNzI5bC0xLjM2LDcuNzM5aDguMTkybC0uMzg5LDIuMjY3aC04LjE5MmwtMS40MjUsNy45MzNoOS4yTDc3MC44LDUzSDc1OC42NTNsNC4wMTUtMjIuNmgxMi4xMWwtLjQyMSwyLjMzMVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC03NTguNjUzIC0zMC4xMzgpIiBmaWxsPSIjNGViYmI2Ii8+DQogICAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIyOSIgZGF0YS1uYW1lPSJDYW1pbmhvIDIyOSIgZD0iTTgyOC44MjQsNDguNDI4aC05Ljg3NmwtMi42ODgsNS4wMTloLTMuMTA4bDEyLjExLTIyLjQzOWgzLjRsNC4xNzcsMjIuNDM5aC0zLjEwOVptLS40MjEtMi4zTDgyNi4zMzEsMzQuNmwtNi4xNTIsMTEuNTI4WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTc5OC42NzYgLTMwLjU4NykiIGZpbGw9IiM0ZWJiYjYiLz4NCiAgICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjMwIiBkYXRhLW5hbWU9IkNhbWluaG8gMjMwIiBkPSJNODk2Ljg2MSw1MWE0LjgyNCw0LjgyNCwwLDAsMS0xLjk1OS00LjAzMSw1LjU1OCw1LjU1OCwwLDAsMSwuMDMyLS43MTJoMi45MTRhMy40OTIsMy40OTIsMCwwLDAsLjk3MSwyLjcyLDQuMjk0LDQuMjk0LDAsMCwwLDMuMjcsMS4xMzMsNS41NjcsNS41NjcsMCwwLDAsMy41LTEsMy4zNjEsMy4zNjEsMCwwLDAsMS4zLTIuODE3LDIuODIyLDIuODIyLDAsMCwwLS42MzEtMS44NjIsNS4yNyw1LjI3LDAsMCwwLTEuNTU1LTEuMjYzLDIyLjQyMiwyMi40MjIsMCwwLDAtMi41MDktMS4xMTcsMjUuMiwyNS4yLDAsMCwxLTMuMTI1LTEuNDU3LDYuMTIyLDYuMTIyLDAsMCwxLTEuOTkxLTEuODQ2LDQuNzMxLDQuNzMxLDAsMCwxLS43NDUtMi45NDcsNS43MzcsNS43MzcsMCwwLDEsMS0zLjMzNSw2LjUxNiw2LjUxNiwwLDAsMSwyLjc2OC0yLjI1LDkuNzQxLDkuNzQxLDAsMCwxLDQuMDMxLS43OTMsOC45NjYsOC45NjYsMCwwLDEsMy44Ljc0NSw1LjM5Myw1LjM5MywwLDAsMSwyLjQxMiwyLjA3Miw1LjAyMiw1LjAyMiwwLDAsMSwuNzEyLDIuOTc5aC0zLjA3NmEyLjgwNiwyLjgwNiwwLDAsMC0uMzcyLTEuNjE5LDMuMjI5LDMuMjI5LDAsMCwwLTEuMzYtMS4yNjMsNC44NTcsNC44NTcsMCwwLDAtMi4yODMtLjQ4Niw1LjM4OCw1LjM4OCwwLDAsMC0zLjM4NC45ODgsMy4yMjksMy4yMjksMCwwLDAtMS4yNzksMi43LDIuNjM5LDIuNjM5LDAsMCwwLC42LDEuNzMyLDUuMTQyLDUuMTQyLDAsMCwwLDEuNTA2LDEuMjNxLjkwNi41LDIuNDkzLDEuMTgyYTI5LjgzMywyOS44MzMsMCwwLDEsMy4xMjUsMS41MDYsNi41MTUsNi41MTUsMCwwLDEsMi4wNTYsMS44NjIsNC44NDksNC44NDksMCwwLDEsLjg0MiwyLjkxNCw1Ljk0OSw1Ljk0OSwwLDAsMS0uOTcxLDMuMzUxLDYuNjMxLDYuNjMxLDAsMCwxLTIuNzg1LDIuMzMxLDkuNzQsOS43NCwwLDAsMS00LjIwOS44NTgsOC4xMzcsOC4xMzcsMCwwLDEtNS4xLTEuNTA2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtODU4LjcxMSAtMjkuNDIyKSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzEiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzEiIGQ9Ik05NzQuODA4LDMwLjUybC05Ljg0NCwxNC4wNTMtMS41MjIsOC41MTZIOTYwLjVsMS41MjItOC41MTZMOTU3LjEsMzAuNTJoMy4zbDMuNTI5LDExLjM2Niw3LjU0NS0xMS4zNjZaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTA0LjM4NSAtMzAuMjI4KSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgICAgPC9nPg0KICAgIDwvZz4NCiAgICA8ZyBpZD0iR3J1cG9fMTgiIGRhdGEtbmFtZT0iR3J1cG8gMTgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NzE3LjUgLTIwMzkuNzI4KSI+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzIiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzIiIGQ9Ik0yMDkuNTY2LDE0Ni40MzNhNC41Myw0LjUzLDAsMCwxLDEuNy0xLjcyNyw0LjY5Miw0LjY5MiwwLDAsMSwyLjM5MS0uNjIzLDQuODU0LDQuODU0LDAsMCwxLDIuNy43NDUsNC4yNzIsNC4yNzIsMCwwLDEsMS42OCwyLjExM2gtMS40NzdhMi45NjYsMi45NjYsMCwwLDAtMS4xMzEtMS4zMTQsMy4yNzMsMy4yNzMsMCwwLDAtMS43NjgtLjQ2MSwzLjQ0MywzLjQ0MywwLDAsMC0xLjc3NS40NjEsMy4yMjIsMy4yMjIsMCwwLDAtMS4yMzMsMS4zMDcsNC42LDQuNiwwLDAsMCwwLDMuOTU1LDMuMjE5LDMuMjE5LDAsMCwwLDEuMjMzLDEuMzA3LDMuNDQzLDMuNDQzLDAsMCwwLDEuNzc1LjQ2MSwzLjMxMSwzLjMxMSwwLDAsMCwxLjc2OC0uNDU0LDIuOTI1LDIuOTI1LDAsMCwwLDEuMTMxLTEuMzA3aDEuNDc3YTQuMjQsNC4yNCwwLDAsMS0xLjY4LDIuMDkzLDQuODg1LDQuODg1LDAsMCwxLTIuNy43MzgsNC43MjksNC43MjksMCwwLDEtMi4zOTEtLjYxNyw0LjQ4OSw0LjQ4OSwwLDAsMS0xLjctMS43MTQsNS4yNTYsNS4yNTYsMCwwLDEsMC00Ljk2NSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIwOC45NDMgLTE0NC4wODMpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzMiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzMiIGQ9Ik0yNTMuMDU2LDE1My4xNjNhNC41MSw0LjUxLDAsMCwxLTEuNzE0LTEuNzIsNS4yMjEsNS4yMjEsMCwwLDEsMC00Ljk3Miw0LjUxNiw0LjUxNiwwLDAsMSwxLjcxNC0xLjcyLDUsNSwwLDAsMSw0LjgwOSwwLDQuNDgzLDQuNDgzLDAsMCwxLDEuNzA3LDEuNzE0LDUuMyw1LjMsMCwwLDEsMCw0Ljk4NSw0LjQ4MSw0LjQ4MSwwLDAsMS0xLjcwNywxLjcxNCw1LDUsMCwwLDEtNC44MDksMG00LjE3OS0uOTE1YTMuMjQyLDMuMjQyLDAsMCwwLDEuMjQ2LTEuMzE0LDQuNTUzLDQuNTUzLDAsMCwwLDAtMy45NjIsMy4yNywzLjI3LDAsMCwwLTEuMjQtMS4zMDcsMy43LDMuNywwLDAsMC0zLjU3NiwwLDMuMjY2LDMuMjY2LDAsMCwwLTEuMjQsMS4zMDcsNC41NTIsNC41NTIsMCwwLDAsMCwzLjk2MiwzLjI0LDMuMjQsMCwwLDAsMS4yNDYsMS4zMTQsMy42NzUsMy42NzUsMCwwLDAsMy41NjMsMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIzOS42MTcgLTE0NC4xMikiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIzNCIgZGF0YS1uYW1lPSJDYW1pbmhvIDIzNCIgZD0iTTMwMi4zNTIsMTUzLjk0N2gtMS4yMzNsLTQuOTU4LTcuNTE5djcuNTE5aC0xLjIzM3YtOS40NTZoMS4yMzNsNC45NTgsNy41di03LjVoMS4yMzNaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjcyLjA4OCAtMTQ0LjM4MykiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzIzNSIgZGF0YS1uYW1lPSJDYW1pbmhvIDIzNSIgZD0iTTMzNy4zNzgsMTQ0LjU0MnYxSDMzNC44djguNDRoLTEuMjMzdi04LjQ0aC0yLjU4N3YtMVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yOTguNTY3IC0xNDQuNDIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzYiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzYiIGQ9Ik0zNjcuMSwxNTIuMDM0SDM2Mi45OGwtLjc1OSwyLjFoLTEuM2wzLjQxNC05LjM4OGgxLjQyMmwzLjQsOS4zODhoLTEuM1ptLS4zNTItMS0xLjcwNy00Ljc2OC0xLjcwNyw0Ljc2OFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zMjAuNTUyIC0xNDQuNTcpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzciIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzciIGQ9Ik00MDUuNjA1LDE0OS41NDFhMi40NjYsMi40NjYsMCwwLDEsLjY3Ny44NCwyLjQ0MywyLjQ0MywwLDAsMS0uMTE1LDIuMzY0LDIuNDgzLDIuNDgzLDAsMCwxLTEuMDY0LjkwNywzLjc5MywzLjc5MywwLDAsMS0xLjY0Ni4zMzJoLTMuNTIydi05LjQ0MmgzLjM4N2EzLjg0LDMuODQsMCwwLDEsMS42MzkuMzE4LDIuMzIzLDIuMzIzLDAsMCwxLDEuMDE2Ljg2MSwyLjI1NCwyLjI1NCwwLDAsMSwuMzM5LDEuMjE5LDIuMTA1LDIuMTA1LDAsMCwxLS40NTQsMS4zODgsMi41NCwyLjU0LDAsMCwxLTEuMi43OTMsMS45OTQsMS45OTQsMCwwLDEsLjk0MS40Mm0tNC40MzYtLjkyMWgyLjA3M2EyLDIsMCwwLDAsMS4zNDEtLjQwNywxLjU3LDEuNTcsMCwwLDAsMC0yLjI0OCwyLjA0NCwyLjA0NCwwLDAsMC0xLjM2OC0uNDA3aC0yLjA0NlptMy42MTcsMy45MTVhMS40OTEsMS40OTEsMCwwLDAsLjUxNS0xLjIwNiwxLjUzMiwxLjUzMiwwLDAsMC0uNTQyLTEuMjM5LDIuMTg1LDIuMTg1LDAsMCwwLTEuNDUtLjQ1NGgtMi4xNHYzLjMzM2gyLjE4MWEyLjE2NCwyLjE2NCwwLDAsMCwxLjQzNi0uNDM0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzQ5LjIwNCAtMTQ0LjQyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fNiIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDYiIHdpZHRoPSIxLjIzMyIgaGVpZ2h0PSI5LjQ0MiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTkuNjczIDAuMTIyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjM4IiBkYXRhLW5hbWU9IkNhbWluaG8gMjM4IiBkPSJNNDQ5Ljc3LDE1Mi45ODJoMy4zMDV2MWgtNC41Mzh2LTkuNDQyaDEuMjMzWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM4NC44OTUgLTE0NC40MjEpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb183IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gNyIgd2lkdGg9IjEuMjMzIiBoZWlnaHQ9IjkuNDQyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MC4xMzEgMC4xMjIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yMzkiIGRhdGEtbmFtZT0iQ2FtaW5obyAyMzkiIGQ9Ik00OTMuNTIzLDE0NS4xMThhNC4wNDcsNC4wNDcsMCwwLDEsMS43MzQsMS42NDYsNS41NTIsNS41NTIsMCwwLDEsMCw1LjAzMywzLjk3MiwzLjk3MiwwLDAsMS0xLjczNCwxLjYyNSw1Ljk0LDUuOTQsMCwwLDEtMi42NzUuNTYzaC0yLjk0di05LjQ0MmgyLjk0YTUuODI2LDUuODI2LDAsMCwxLDIuNjc1LjU3Nm0uMTE1LDYuODgyYTMuNjg3LDMuNjg3LDAsMCwwLC45NjItMi43MTYsMy43NjIsMy43NjIsMCwwLDAtLjk2OC0yLjc1LDMuNzIzLDMuNzIzLDAsMCwwLTIuNzg0LS45ODloLTEuNzA3djcuNDI0aDEuNzA3YTMuNzYzLDMuNzYzLDAsMCwwLDIuNzkxLS45NjgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00MTMuODA4IC0xNDQuNDIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yNDAiIGRhdGEtbmFtZT0iQ2FtaW5obyAyNDAiIGQ9Ik01MzAuMywxNTIuMDM0aC00LjExOGwtLjc1OSwyLjFoLTEuM2wzLjQxNC05LjM4OGgxLjQyMmwzLjQsOS4zODhoLTEuM1ptLS4zNTItMS0xLjcwNy00Ljc2OC0xLjcwNyw0Ljc2OFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00NDAuNCAtMTQ0LjU3KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQxIiBkYXRhLW5hbWU9IkNhbWluaG8gMjQxIiBkPSJNNTY4Ljc0NywxNDUuMTE4YTQuMDQ4LDQuMDQ4LDAsMCwxLDEuNzM0LDEuNjQ2LDUuNTUyLDUuNTUyLDAsMCwxLDAsNS4wMzMsMy45NzMsMy45NzMsMCwwLDEtMS43MzQsMS42MjUsNS45NCw1Ljk0LDAsMCwxLTIuNjc1LjU2M2gtMi45NHYtOS40NDJoMi45NGE1LjgyNiw1LjgyNiwwLDAsMSwyLjY3NS41NzZtLjExNSw2Ljg4MmEzLjY4NywzLjY4NywwLDAsMCwuOTYyLTIuNzE2LDMuNzYyLDMuNzYyLDAsMCwwLS45NjgtMi43NSwzLjcyMywzLjcyMywwLDAsMC0yLjc4NC0uOTg5aC0xLjcwN3Y3LjQyNGgxLjcwN2EzLjc2MywzLjc2MywwLDAsMCwyLjc5MS0uOTY4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNDY5LjA1MSAtMTQ0LjQyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQyIiBkYXRhLW5hbWU9IkNhbWluaG8gMjQyIiBkPSJNNjAyLjgxOSwxNDUuNTA3djMuMTU2aDMuNDQxdjEuMDE2aC0zLjQ0MXYzLjI1MWgzLjg0N3YxLjAxNmgtNS4wOHYtOS40NTVoNS4wOHYxLjAxNloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00OTcuMjkgLTE0NC4zODMpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cGF0aCBpZD0iQ2FtaW5ob18yNDMiIGRhdGEtbmFtZT0iQ2FtaW5obyAyNDMiIGQ9Ik02NTEuNzc0LDE0NS4xMThhNC4wNDcsNC4wNDcsMCwwLDEsMS43MzQsMS42NDYsNS41NTIsNS41NTIsMCwwLDEsMCw1LjAzMywzLjk3MiwzLjk3MiwwLDAsMS0xLjczNCwxLjYyNSw1Ljk0LDUuOTQsMCwwLDEtMi42NzUuNTYzaC0yLjk0di05LjQ0MmgyLjk0YTUuODI2LDUuODI2LDAsMCwxLDIuNjc1LjU3Nm0uMTE1LDYuODgyYTMuNjg3LDMuNjg3LDAsMCwwLC45NjItMi43MTYsMy43NjIsMy43NjIsMCwwLDAtLjk2OC0yLjc1LDMuNzIzLDMuNzIzLDAsMCwwLTIuNzg0LS45ODloLTEuNzA3djcuNDI0SDY0OS4xYTMuNzYzLDMuNzYzLDAsMCwwLDIuNzkxLS45NjgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC01MzAuMDI0IC0xNDQuNDIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb184IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gOCIgd2lkdGg9IjEuMjMzIiBoZWlnaHQ9IjkuNDQyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjYuMzQ5IDAuMTIyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQ0IiBkYXRhLW5hbWU9IkNhbWluaG8gMjQ0IiBkPSJNNzA1LjQzMywxNDYuOTc5YTIuOTQsMi45NCwwLDAsMC0xLjEzOC0xLjI4LDMuMjY4LDMuMjY4LDAsMCwwLTEuNzM0LS40NTQsMy41MjEsMy41MjEsMCwwLDAtMS43ODIuNDU0LDMuMiwzLjIsMCwwLDAtMS4yNDYsMS4zLDQuNDMzLDQuNDMzLDAsMCwwLDAsMy45MDgsMy4yMTUsMy4yMTUsMCwwLDAsMS4yNDYsMS4yOTQsMy41MjEsMy41MjEsMCwwLDAsMS43ODIuNDU0LDMuMjIyLDMuMjIyLDAsMCwwLDIuMjc2LS44MjYsMy40MTEsMy40MTEsMCwwLDAsMS4wNDMtMi4yMzZoLTMuNzY2di0xaDUuMDh2Ljk0OWE0LjY5Myw0LjY5MywwLDAsMS0uNzMyLDIuMTMzLDQuNTE5LDQuNTE5LDAsMCwxLTEuNjM5LDEuNTMxLDQuNTk0LDQuNTk0LDAsMCwxLTIuMjYyLjU2Miw0Ljc2Miw0Ljc2MiwwLDAsMS0yLjQtLjYxNyw0LjUyMiw0LjUyMiwwLDAsMS0xLjcxNC0xLjcxNCw1LjIwOCw1LjIwOCwwLDAsMSwwLTQuOTY1LDQuNTE2LDQuNTE2LDAsMCwxLDEuNzE0LTEuNzIsNC43NjUsNC43NjUsMCwwLDEsMi40LS42MTYsNC44MTQsNC44MTQsMCwwLDEsMi42NjIuNzQ1LDQuMjY2LDQuMjY2LDAsMCwxLDEuNjg3LDIuMVoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC01NjcuOTYyIC0xNDQuMTIpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb185IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gOSIgd2lkdGg9IjEuMjMzIiBoZWlnaHQ9IjkuNDQyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDEuNDk1IDAuMTIyKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQ1IiBkYXRhLW5hbWU9IkNhbWluaG8gMjQ1IiBkPSJNNzYwLjc3MywxNDQuNTQydjFINzU4LjJ2OC40NGgtMS4yMzN2LTguNDRoLTIuNTg3di0xWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTYwOS40OTggLTE0NC40MikiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgIDxwYXRoIGlkPSJDYW1pbmhvXzI0NiIgZGF0YS1uYW1lPSJDYW1pbmhvIDI0NiIgZD0iTTc5MC40OTIsMTUyLjAzNGgtNC4xMThsLS43NTksMi4xaC0xLjNsMy40MTQtOS4zODhoMS40MjJsMy40LDkuMzg4aC0xLjNabS0uMzUyLTEtMS43MDctNC43NjgtMS43MDcsNC43NjhaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjMxLjQ4MiAtMTQ0LjU3KSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgPHBhdGggaWQ9IkNhbWluaG9fMjQ3IiBkYXRhLW5hbWU9IkNhbWluaG8gMjQ3IiBkPSJNODI0LjU2MywxNTIuOTgyaDMuMzA1djFIODIzLjMzdi05LjQ0MmgxLjIzM1oiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NjAuMTM0IC0xNDQuNDIxKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgIDwvZz4NCiAgICA8ZyBpZD0iR3J1cG9fMjEiIGRhdGEtbmFtZT0iR3J1cG8gMjEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NzczIC0yMDc4KSI+DQogICAgICA8ZyBpZD0iR3J1cG9fMTkiIGRhdGEtbmFtZT0iR3J1cG8gMTkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjk5KSI+DQogICAgICAgIDxnIGlkPSJHcnVwb185IiBkYXRhLW5hbWU9IkdydXBvIDkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDApIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoKSI+DQogICAgICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fMTAiIGRhdGEtbmFtZT0iUmV0w6JuZ3VsbyAxMCIgd2lkdGg9IjM3Ljg4NSIgaGVpZ2h0PSIxMC40NTkiIGZpbGw9IiM0ZWJiYjYiLz4NCiAgICAgICAgPC9nPg0KICAgICAgICA8ZyBpZD0iR3J1cG9fMTQiIGRhdGEtbmFtZT0iR3J1cG8gMTQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzLjc3OSAzMC4wNDkpIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoLTIpIj4NCiAgICAgICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb18xNyIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDE3IiB3aWR0aD0iMTAuNjI1IiBoZWlnaHQ9IjEwLjYyNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSIgZmlsbD0iIzRlYmJiNiIvPg0KICAgICAgICA8L2c+DQogICAgICA8L2c+DQogICAgICA8ZyBpZD0iR3J1cG9fMjAiIGRhdGEtbmFtZT0iR3J1cG8gMjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTUuMTc0KSI+DQogICAgICAgIDxyZWN0IGlkPSJSZXTDom5ndWxvXzEzIiBkYXRhLW5hbWU9IlJldMOibmd1bG8gMTMiIHdpZHRoPSIxMC42MjUiIGhlaWdodD0iMTAuNjI1IiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICAgIDxyZWN0IGlkPSJSZXTDom5ndWxvXzE0IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gMTQiIHdpZHRoPSIxMC42MjUiIGhlaWdodD0iMTAuNjI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNC4wNzgpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICAgIDxyZWN0IGlkPSJSZXTDom5ndWxvXzE1IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gMTUiIHdpZHRoPSIxMC42MjUiIGhlaWdodD0iMTAuNjI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNy42OTEpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICAgIDxyZWN0IGlkPSJSZXTDom5ndWxvXzE2IiBkYXRhLW5hbWU9IlJldMOibmd1bG8gMTYiIHdpZHRoPSIxMC42MjUiIGhlaWdodD0iMTAuNjI1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE0Ljg3NSkiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fMjAiIGRhdGEtbmFtZT0iUmV0w6JuZ3VsbyAyMCIgd2lkdGg9IjEwLjYyNSIgaGVpZ2h0PSIxMC42MjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMjkuODgzKSIgZmlsbD0iIzQyNDI0MiIvPg0KICAgICAgICA8cmVjdCBpZD0iUmV0w6JuZ3Vsb18yMSIgZGF0YS1uYW1lPSJSZXTDom5ndWxvIDIxIiB3aWR0aD0iMTAuNjI1IiBoZWlnaHQ9IjEwLjYyNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQuMDc4IDI5Ljg4MykiIGZpbGw9IiM0MjQyNDIiLz4NCiAgICAgICAgPHJlY3QgaWQ9IlJldMOibmd1bG9fMjIiIGRhdGEtbmFtZT0iUmV0w6JuZ3VsbyAyMiIgd2lkdGg9IjEwLjYyNSIgaGVpZ2h0PSIxMC42MjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3LjY5MSAyOS44ODMpIiBmaWxsPSIjNDI0MjQyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICA8L2c+DQo8L3N2Zz4NCg==" alt="Contabileasy">
+    <p></p>
+    <p style="">Versão 2.0 · 18 de abril de 2026 · Fonte: DesignConverte</p>
+  </div>
+  <div class="footer-right">
+    
+    
+    
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer - reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Counter animation
+  function countUp(el, target, ms = 1000) {
+    const start = performance.now();
+    const tick = now => {
+      const p = Math.min((now - start) / ms, 1);
+      el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { countUp(e.target, +e.target.dataset.count); co.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+
+  // Active nav
+  const secs = document.querySelectorAll('section[id], .cover[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  const no = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  secs.forEach(s => no.observe(s));
+</script>
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
+
+
